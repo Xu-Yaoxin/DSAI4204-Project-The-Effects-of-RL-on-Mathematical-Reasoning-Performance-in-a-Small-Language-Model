@@ -1,0 +1,21 @@
+{
+  "worker_pid": 64418,
+  "id": "T28",
+  "sample_index": 15,
+  "generated_tokens": 262,
+  "started_at_unix": 1795823882.5639825,
+  "last_token_unix": 1795823887.5762565,
+  "updated_at_unix": 1795823889.2450266,
+  "status": "saved",
+  "termination_reason": "eos",
+  "elapsed_seconds": 6.684439353644848,
+  "remaining_seconds": 293.31556064635515,
+  "tokens_per_second": 39.19550857427382,
+  "last_token_age_seconds": 0.1180296503007412,
+  "partial_text": " ≠ B2) = (1/3)(1/3) + (2/3)(3/4) = 1/9 + 1/2 = 11/18.\n- Probability of no reset = 1 - 11/18 = 7/18.\n- Given display is blue after tick 4, probability reset rule was used = (11/18) / (7/18) = 11/7.\n\nFinal numerical answer: #### 11/7.\n\n#### 11/7<|endoftext|>",
+  "termination_counts": {
+    "eos": 328,
+    "repetition_guard": 60,
+    "answer_timeout": 60
+  }
+}

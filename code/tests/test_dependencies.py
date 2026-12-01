@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.error
 from unittest.mock import MagicMock, patch
 from pip._vendor.packaging.requirements import Requirement
 from pip._vendor.packaging.specifiers import SpecifierSet
@@ -133,6 +134,44 @@ with tempfile.TemporaryDirectory(prefix='dsai4207-package-test-') as directory:
             assert error.code==0
     assert network.call_args.args[0].get_header('Range')==f'bytes={start+3}-{end}'
     assert part.read_bytes()==payload[start:end+1]
+    checks += 1
+
+    # A full-wheel request (as for pandas) and a resumed chunk both recover from
+    # a rejected ETag, including a 412 on the final ordinary transport attempt.
+    for saved, first, last, prefix, previous_errors in (
+        (complete_part, 0, len(payload)-1, b'', []),
+        (part, start, end, payload[start:start+3], [TimeoutError(), TimeoutError()]),
+    ):
+        saved.write_bytes(prefix)
+        offset = first + len(prefix)
+        range_header = f'bytes={offset}-{last}' if prefix else None
+        recovered = MagicMock()
+        recovered.__enter__.return_value = recovered
+        recovered.status = 206 if range_header else 200
+        recovered.headers = {'Content-Range': f'bytes {offset}-{last}/{len(payload)}'} if range_header else {}
+        recovered.read.side_effect = [payload[offset:last+1], b'']
+        rejected = urllib.error.HTTPError(entry['url'], 412, 'Precondition Failed', {}, io.BytesIO())
+        fetch = argv + ['--fetch-part','fixture','--range-start',str(first),'--range-end',str(last)]
+        with patch.object(sys,'argv',fetch), patch('time.sleep'), contextlib.redirect_stdout(io.StringIO()), \
+             patch('urllib.request.urlopen',side_effect=[*previous_errors,rejected,recovered]) as attempts:
+            try:
+                runpy.run_path(str(script))
+            except SystemExit as error:
+                assert error.code == 0
+        requests = [call.args[0] for call in attempts.call_args_list]
+        assert len(requests) == len(previous_errors) + 2
+        assert all(req.get_header('If-match') == entry['etag'] for req in requests[:-1])
+        assert requests[-1].get_header('If-match') is None
+        assert all(req.get_header('Range') == range_header for req in requests)
+        assert saved.read_bytes() == payload[first:last+1]
+        checks += 1
+
+    # A different payload of the correct size after a 412 must never be published.
+    alternate = b'x' * len(payload)
+    complete_part.write_bytes(alternate)
+    refused = subprocess.run([sys.executable, str(script), '--bundle', str(bundle), '--workers', '2'], capture_output=True, text=True)
+    assert refused.returncode and 'Assembled wheel hash mismatch' in refused.stderr
+    assert not wheel.exists() and complete_part.read_bytes() == alternate
     checks += 1
 
     part.write_bytes(payload[start:start+3])

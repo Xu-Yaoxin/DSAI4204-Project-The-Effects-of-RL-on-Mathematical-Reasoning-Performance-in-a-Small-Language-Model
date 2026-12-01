@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最终推导复核</title><style>
+:root{color-scheme:light;--ink:#183541;--muted:#506773;--accent:#11615e;--line:#c9d9d7;--paper:#fff;--alt:#f1f6f5}*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:16px/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px clamp(18px,4.5vw,68px) 64px;background:var(--paper);min-height:100vh}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,.table-wrap:focus-visible{outline:3px solid #b36c18;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:14px 28px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:.93rem}h1,h2,h3{line-height:1.35;text-wrap:pretty}h1{font-size:clamp(1.85rem,4.2vw,2.75rem);margin:1em 0 .55em;letter-spacing:-.025em}h2{font-size:1.42rem;margin:2.05em 0 .55em}h3{font-size:1.12rem}p{margin:.9em 0}li{margin:.42em 0}figure{margin:1em 0}img{max-width:100%;height:auto;display:block;margin:1em auto}pre{padding:.85em 1.2em;border-radius:6px;background:var(--alt);overflow:auto}code{color:#24515d;overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;font-size:.88rem;line-height:1.48;min-width:70%}.table-wrap{overflow-x:auto;margin:1.1rem 0 1.3rem}th,td{padding:.58rem .64rem;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}th{background:#e5efec;text-align:left;font-weight:650}tbody tr:nth-child(even){background:#f7faf9}.leading{color:var(--muted);font-size:1.05rem;margin-bottom:1.85rem}.home{max-width:1000px}.home h2{margin-top:1.6em}.reports{list-style:none;padding:0;margin:0}.reports li{border-top:1px solid var(--line);padding:1rem 0;margin:0;display:grid;gap:.2em 1.1rem;grid-template-columns:1fr auto;align-items:baseline}.reports a:first-child{font-weight:650;font-size:1.2rem}.reports p{margin:.25rem 0 0;color:var(--muted);grid-column:1/-1}.source{font-size:.86rem}.reader{display:inline-block;padding:.62rem 1.05rem;background:var(--accent);color:white;text-decoration:none;border-radius:5px;font-weight:600}.reader:hover{text-decoration:underline}.audit{margin-top:1.25rem;font-variant-numeric:tabular-nums}.audit strong{font-weight:650;color:var(--ink)}.skip{position:absolute;top:-10rem}.skip:focus{top:.5rem;background:white;padding:.4rem}.home footer{color:var(--muted);border-top:1px solid var(--line);margin-top:1.6rem;padding-top:.9rem;font-size:.9rem}@media(max-width:620px){main{padding:22px 16px 46px}table{min-width: max-content;max-width:100%}th,td{max-width:23em}nav{gap:9px 16px}}@media print{body,main{background:white}main{padding:0;max-width:none}nav,.skip{display:none}.table-wrap{overflow:visible}table{min-width:0;font-size:8pt}tr,figure{break-inside:avoid}h1,h2{break-after:avoid}a{color:inherit}}
+</style></head><body><a class="skip" href="#report">跳到报告正文</a><main><nav aria-label="归档导航"><a href="../打开归档.html">返回归档首页</a><a href="../逐题阅读/index.html">逐题查阅回答</a><a href="../probe56_review/proof_audit/report_zh.md">原始 Markdown 文件</a></nav><article id="report"><h1>56 题逐答推导核查</h1>
+<p>原实验四个分片各有 448 次作答，56 道题 × 两个模型 × 每题 16 次，合计 1,792 次。核查使用生成时保存的英文原文、冻结的 v4 逐答结果、题库解答和独立重算的 56 个标准答案。所有原始采样各计一次，超时及重复中止的回答也保留在分母中。</p>
+<p><strong>有效推导</strong>要求同一条回答自己给出成立的推理，处理决定答案的约束或分支，并推出原题所求的数值或等价的精确表达式。若在后文才修正错误，使用修正后的完整推导；若正确解答已经成立，后来反悔、验算出错、转去别题或超时，仍计入“曾完整解出”。只有标准数值、只解决一部分、把标准数值当其他量、或需要核查者补上关键步骤的回答，都不算已证实解出。“等价表述”包括已标明的“有利数占条件总数”，以及全部代入数值后的精确算式。若尚待选择分支、补做代入或纠正算术错误，均保留为未解出。次要笔误只有在不影响独立成立的推导时才允许。正式数值获分但所示推导有实错的回答单列；“碰巧对”描述可见推导与得分的错位，不推断模型是否在猜测。</p>
+<h2>一、原来的数值命中与这次确认的有效解答</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">题组</th>
+<th scope="col">模型</th>
+<th scope="col" style="text-align:right">样本数</th>
+<th scope="col" style="text-align:right">原 v4 命中</th>
+<th scope="col" style="text-align:right">原命中且有有效推导</th>
+<th scope="col" style="text-align:right">原命中但推导有实错</th>
+<th scope="col" style="text-align:right">原命中但论证不足或待定</th>
+<th scope="col" style="text-align:right">有效推导未获分</th>
+<th scope="col" style="text-align:right">确认解出</th>
+<th scope="col" style="text-align:right">原成功率 → 新成功率</th>
+<th scope="col" style="text-align:right">变化（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熟悉题</td>
+<td>Base</td>
+<td style="text-align:right">448</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">3.79% → 2.68%</td>
+<td style="text-align:right">-1.12</td>
+</tr>
+<tr>
+<td>熟悉题</td>
+<td>RL</td>
+<td style="text-align:right">448</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">10.49% → 13.39%</td>
+<td style="text-align:right">+2.90</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>Base</td>
+<td style="text-align:right">448</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0.89% → 1.79%</td>
+<td style="text-align:right">+0.89</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>RL</td>
+<td style="text-align:right">448</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">3.57% → 5.36%</td>
+<td style="text-align:right">+1.79</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>Base</td>
+<td style="text-align:right">896</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">2.34% → 2.23%</td>
+<td style="text-align:right">-0.11</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>RL</td>
+<td style="text-align:right">896</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right">55</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">29</td>
+<td style="text-align:right">84</td>
+<td style="text-align:right">7.03% → 9.38%</td>
+<td style="text-align:right">+2.34</td>
+</tr>
+</tbody>
+</table></div>
+<p>新分子等于“原命中且有有效推导”加“有效推导未获分”。后者已经包含在新分子里。</p>
+<h2>二、哪些完整解答没有获得原协议分数？</h2>
+<p>按原来记录的<strong>终止和评分状态</strong>互斥计数。达到 300 秒算超时，因重复模式被中止在 v4 中为未知。自然结束后，解析失败与检测到歧义分开列；“提交了错误数值”表示 v4 正常读到了不同的数值，但原文较早处已经有完整解答。一个回答同时包含反悔和超时，归到它实际触发的状态。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">题组</th>
+<th scope="col">模型</th>
+<th scope="col" style="text-align:right">超时</th>
+<th scope="col" style="text-align:right">重复中止</th>
+<th scope="col" style="text-align:right">提取失败</th>
+<th scope="col" style="text-align:right">提取歧义</th>
+<th scope="col" style="text-align:right">自然结束、v4 提取到错误数值</th>
+<th scope="col" style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熟悉题</td>
+<td>Base</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>熟悉题</td>
+<td>RL</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">21</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>Base</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>RL</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>Base</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>RL</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">29</td>
+</tr>
+</tbody>
+</table></div>
+<h2>三、每题重复采样后，能覆盖多少题？</h2>
+<p>同一题 16 次中有 c 次成功，pass@k 用从这 16 次里不放回抽 k 次、至少一次成功的概率估计，逐题等权；新旧两列只替换成功的判定。最后一列给出旧口径至少一次获分、新口径至少一次完整解出的题数。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">题组</th>
+<th scope="col">模型</th>
+<th scope="col" style="text-align:right">pass@1 原 → 新</th>
+<th scope="col" style="text-align:right">pass@4 原 → 新</th>
+<th scope="col" style="text-align:right">pass@16 原 → 新</th>
+<th scope="col" style="text-align:right">pass@16 题数 原 → 新</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熟悉题</td>
+<td>Base</td>
+<td style="text-align:right">3.79% → 2.68%</td>
+<td style="text-align:right">12.65% → 8.16%</td>
+<td style="text-align:right">25.00% → 17.86%</td>
+<td style="text-align:right">7 → 5 / 28</td>
+</tr>
+<tr>
+<td>熟悉题</td>
+<td>RL</td>
+<td style="text-align:right">10.49% → 13.39%</td>
+<td style="text-align:right">24.86% → 30.25%</td>
+<td style="text-align:right">46.43% → 50.00%</td>
+<td style="text-align:right">13 → 14 / 28</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>Base</td>
+<td style="text-align:right">0.89% → 1.79%</td>
+<td style="text-align:right">3.57% → 6.45%</td>
+<td style="text-align:right">14.29% → 17.86%</td>
+<td style="text-align:right">4 → 5 / 28</td>
+</tr>
+<tr>
+<td>迁移题</td>
+<td>RL</td>
+<td style="text-align:right">3.57% → 5.36%</td>
+<td style="text-align:right">10.16% → 13.95%</td>
+<td style="text-align:right">17.86% → 21.43%</td>
+<td style="text-align:right">5 → 6 / 28</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>Base</td>
+<td style="text-align:right">2.34% → 2.23%</td>
+<td style="text-align:right">8.11% → 7.31%</td>
+<td style="text-align:right">19.64% → 17.86%</td>
+<td style="text-align:right">11 → 10 / 56</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>RL</td>
+<td style="text-align:right">7.03% → 9.38%</td>
+<td style="text-align:right">17.51% → 22.10%</td>
+<td style="text-align:right">32.14% → 35.71%</td>
+<td style="text-align:right">18 → 20 / 56</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四、56 道题逐题对照</h2>
+<p>以下每格为同题 16 次中的成功次数，箭头左边是原数值评分，右边是确认有有效推导的次数。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">熟悉题</th>
+<th scope="col" style="text-align:right">Base</th>
+<th scope="col" style="text-align:right">RL</th>
+<th scope="col">迁移题</th>
+<th scope="col" style="text-align:right">Base</th>
+<th scope="col" style="text-align:right">RL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td style="text-align:right">2 → 0</td>
+<td style="text-align:right">2 → 1</td>
+<td>T01</td>
+<td style="text-align:right">1 → 1</td>
+<td style="text-align:right">1 → 2</td>
+</tr>
+<tr>
+<td>F02</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T02</td>
+<td style="text-align:right">1 → 2</td>
+<td style="text-align:right">3 → 3</td>
+</tr>
+<tr>
+<td>F03</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 1</td>
+<td>T03</td>
+<td style="text-align:right">0 → 1</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F04</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T04</td>
+<td style="text-align:right">1 → 3</td>
+<td style="text-align:right">7 → 8</td>
+</tr>
+<tr>
+<td>F05</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T05</td>
+<td style="text-align:right">0 → 1</td>
+<td style="text-align:right">2 → 5</td>
+</tr>
+<tr>
+<td>F06</td>
+<td style="text-align:right">1 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T06</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F07</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">1 → 1</td>
+<td>T07</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">3 → 5</td>
+</tr>
+<tr>
+<td>F08</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T08</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F09</td>
+<td style="text-align:right">0 → 1</td>
+<td style="text-align:right">0 → 0</td>
+<td>T09</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F10</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T10</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F11</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T11</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 1</td>
+<td>T12</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F13</td>
+<td style="text-align:right">3 → 0</td>
+<td style="text-align:right">2 → 0</td>
+<td>T13</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F14</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T14</td>
+<td style="text-align:right">1 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F15</td>
+<td style="text-align:right">4 → 6</td>
+<td style="text-align:right">14 → 14</td>
+<td>T15</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F16</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">1 → 2</td>
+<td>T16</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F17</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">1 → 3</td>
+<td>T17</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F18</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">2 → 4</td>
+<td>T18</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F19</td>
+<td style="text-align:right">2 → 2</td>
+<td style="text-align:right">4 → 9</td>
+<td>T19</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F20</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T20</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F21</td>
+<td style="text-align:right">3 → 2</td>
+<td style="text-align:right">5 → 5</td>
+<td>T21</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F22</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T22</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F23</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">6 → 7</td>
+<td>T23</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F24</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+<td>T24</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 1</td>
+</tr>
+<tr>
+<td>F25</td>
+<td style="text-align:right">2 → 1</td>
+<td style="text-align:right">1 → 0</td>
+<td>T25</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F26</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">1 → 5</td>
+<td>T26</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F27</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 1</td>
+<td>T27</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+<tr>
+<td>F28</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">7 → 6</td>
+<td>T28</td>
+<td style="text-align:right">0 → 0</td>
+<td style="text-align:right">0 → 0</td>
+</tr>
+</tbody>
+</table></div>
+<h2>五、哪些原始结论发生了变化？</h2>
+<ol>
+<li><strong>原评分给两类错误相反的权重。</strong> Base 原来的 21 次命中中，11 次有成立的推导，10 次能指出实质错误。再补回 9 次解出却漏分的回答，得到 20 次。RL 原来的 63 次命中中，55 次有成立的推导，8 次推导有误。再补回 29 次，得到 84 次。RL 对 Base 的单次成功率优势由 4.69 扩大到 7.14 个百分点。若只关心超时、重复及提取问题，这三类分别解释 Base 的 8 次和 RL 的 27 次漏分。余下分别 1 次和 2 次是模型在解出后提交了错误数值。</li>
+<li><strong>原先看似 Base 领先的四题，只剩 F25 仍领先。</strong> F06 从 1 比 0 变为 0 比 0，F13 从 3 比 2 变为 0 比 0，T14 从 1 比 0 变为 0 比 0。F25 从 2 比 1 变为 1 比 0，而且支持 Base 的那条正确解答在原评分中得了零分。另有 F09、T03 各找回一条只有 Base 写出的完整解答。最终 Base 领先 3 题，RL 领先 20 题，其余 33 题打平。三道 Base 领先题的差距都是 16 次里多成功 1 次。</li>
+<li><strong>RL 在迁移题上确认的 24 份完整解答，有 23 份来自定积分类。</strong> 剩下 1 份来自 T24 状态依赖马尔可夫链。Base 的 8 份迁移解答全部来自定积分。生成树与二元纠错码两类，两模型均未确认解出一题。由此能看到这次 RL 成功迁移到了哪些题型；从这批解答还无法判定训练究竟改变了多少解题模板，或模型掌握了哪些一般性知识。</li>
+</ol>
+<p><img alt="两种评分下的单次成功率和十六次题目覆盖率" src="../probe56_review/proof_audit/score_reconciliation.png"/></p>
+<h2>六、怎样区分答对、碰巧命中和算到一半？</h2>
+<ul>
+<li><strong>F13，条件概率。</strong> Base 第 6、9 次把全部 495 个四元素子集作为分母，取其中两奇两偶的 225 个作为分子，忽略了题目给定的整除条件。实际合条件的分母是 165，分子是 75，两组分数恰好都等于 5/11。RL 第 15 次还断言这 225 种选法全都满足整除条件，但集合 {1,2,3,4} 的和就是反例。两模型合计 5 次原命中，全部撤销。</li>
+<li><strong>F25，格点计数。</strong> Base 第 7 次在四个互斥分支中分别数得 5、5、4、5，明确相加得到 19。它后来质疑自己，改算到超时。这一份应补回。另两份 Base 获分回答和一份 RL 获分回答虽然也报 19，各自的推导都有实错。</li>
+<li><strong>F09，等价表述也算完整结果。</strong> Base 第 7 次逐类数出至少两枚银徽章的条件空间共有 360 种，恰好成一对的有 180 种，又把两个计数并列标明。这样已经把所求概率表述为“360 种中有 180 种”。后来的补集验算有误，重复保护中止了输出。新核查给分。</li>
+<li><strong>T24，完整证明和提取失败可以同时出现。</strong> RL 第 14 次从稳态平衡关系及归一化求出参数 4/13，再对“状态未变”作条件化得到 3/4。较早的一段推导已经闭合。后面的复述有一处转移矩阵抄错，最终仍写出 3/4，原评分记录为提取失败。这是迁移题中唯一确认解出的非积分 RL 回答。</li>
+<li><strong>F17，过度验算改坏了答案。</strong> RL 第 16 次已由变换后的两根算得立方和 3895/17576，再错误约分为 41/185。原评分正常读到后一个数值；按“是否曾完整解出”的口径补回。</li>
+<li><strong>F23，命中一个中间量。</strong> RL 第 5 次算出了 77/4，但它开头就将所求解释为横纵坐标平方和，因此继续加上纵坐标项。全程没有把 77/4 正确识别为原题所求，维持零分。</li>
+<li><strong>再差一步的回答。</strong> F12 的 RL 第 16 次数出 13 个有利结果，却把组合数 C(10,3) 算作 20，报出 13/20。F15 的 Base 第 7 次正确得到平方前的量 5/2，处理平方时改写成错误表达式。F07 的 RL 第 9 次列出两个有效同余类，分别求和得到 2700 与 2880，最后仍把两者当作候选答案进行取舍。这些回答都没有给出所求量的正确数值或完整等价表述。</li>
+<li><strong>一个影响计数的边界。</strong> F20 的 RL 第 14 次求出两个有效参数并相加得到 164，但当时没有正确排除一组候选。它在后面的重写中补上该排除步骤，同时又纳入了另一组无效候选。主表不拼接这两个相互冲突的版本，记作待定、不给分。如果认可这条回答中分散出现的正确步骤，RL 会从 84/896（9.38%）变为 85/896（9.49%），覆盖题数从 20/56 变为 21/56。待定数只描述此次明确标出的争议项，不能替代人工复核或误差估计。</li>
+</ul>
+<p>“碰巧答对”的主统计以 <strong>原评分已给分</strong> 为条件，这样可以直接对账。另标出了 5 份未获分的 Base 回答，曾用错误推导把标准数值明确说成所求结果，包括后来撤回的说法。它们是 F06 第 7 次、F09 第 2 次、F13 第 7 次、T02 第 3 次和 T23 第 8 次。其中 F09 第 2 次把 6/12、1/2、2/5 写成连等式，最终提交 2/5。T02 第 3 次的两条反函数分支和换元符号出错，恰好报出 28；给它补上输出格式仍不能算作数学上解对。这 5 条单独记录，未加进成功次数。</p>
+<h2>七、复查与复算</h2>
+<p>核查使用四个生成分片的已保存原文，含原始记录中已有的推导和最终作答。先按题解确定必须成立的条件，再对全量文本筛查标准数值、等价分数、小数、组合计数和分题关键步骤。对原获分回答、可能漏分的候选和有争议的案例回读上下文，并对典型边界作第二次核查。负例表示在记录中未确认有完整推导。长文本中的隐含解法仍可能漏检。本次是知道金标的 AI 复核，没有独立人工双盲标注；成功率描述的是这次保存下来的回答。</p>
+<p>每条记录以题号、模型、从 1 开始的作答序号定位，另存原文件路径、行号、采样种子、记录哈希、原评分、终止原因及核查依据。原始评分档及四个分片的 SHA-256 均与生成归档匹配；另用项目的独立验算程序逐题重算了 56 个金标。下列脚本从逐答标签和原始归档重建计数、逐题表及 pass@k。它复算汇总，数学判定依据保存在逐答记录中。</p>
+<ul>
+<li><a href="../probe56_review/proof_audit/response_reviews.jsonl">1,792 份逐答核查记录</a></li>
+<li><a href="../probe56_review/proof_audit/changed_and_flagged.csv">改判及边界记录</a></li>
+<li><a href="../probe56_review/proof_audit/per_question.csv">56 题逐题计数</a></li>
+<li><a href="../probe56_review/proof_audit/summary.json">统计汇总与数据哈希</a></li>
+<li><a href="../probe56_review/proof_audit/recalculate.py">可复算脚本</a></li>
+</ul>
+<p>在本目录运行，归档路径可用参数指定。</p>
+<pre><code class="language-bash">python3 recalculate.py --run "$HOME/Downloads/probe56"
+</code></pre>
+</article></main></body></html>

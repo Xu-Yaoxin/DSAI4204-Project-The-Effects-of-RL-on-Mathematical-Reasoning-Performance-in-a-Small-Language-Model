@@ -1,0 +1,26 @@
+{
+  "source": "results/final/per_question.jsonl",
+  "source_sha256": "ce28e3cc8d7e9172eef1c4f008a13d21a9567dc21eafed7522e255f30728cafa",
+  "model": "base",
+  "scorer": "4.0.0",
+  "attempts_per_question": 16,
+  "item_counts_by_correct_attempts_0_to_16": [
+    29,
+    15,
+    16,
+    11,
+    11,
+    9,
+    15,
+    6,
+    8,
+    10,
+    8,
+    8,
+    9,
+    8,
+    9,
+    16,
+    12
+  ]
+}

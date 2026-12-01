@@ -1,0 +1,21 @@
+{
+  "worker_pid": 1830,
+  "id": "F28",
+  "sample_index": 15,
+  "generated_tokens": 506,
+  "started_at_unix": 1795733149.2088346,
+  "last_token_unix": 1795733159.2406316,
+  "updated_at_unix": 1795733162.8124864,
+  "status": "saved",
+  "termination_reason": "eos",
+  "elapsed_seconds": 13.606825029477477,
+  "remaining_seconds": 286.3931749705225,
+  "tokens_per_second": 37.18722030332679,
+  "last_token_age_seconds": 0.10755121894180775,
+  "partial_text": "ating the area at t = 0 and t = 4, we get:\nArea at t = 0 = 1/2 * |2(0)^2 + 27(0) - 6| = 3\nArea at t = 4 = 1/2 * |2(4)^2 + 27(4) - 6| = 1/2 * |32 + 108 - 6| = 1/2 * 134 = 67\n\nTherefore, the greatest possible area of triangle ABC is 67.\n\n#### 67<|endoftext|>",
+  "termination_counts": {
+    "eos": 321,
+    "repetition_guard": 70,
+    "answer_timeout": 57
+  }
+}

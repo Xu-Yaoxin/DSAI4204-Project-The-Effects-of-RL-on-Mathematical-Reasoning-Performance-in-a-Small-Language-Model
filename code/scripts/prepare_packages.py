@@ -209,7 +209,9 @@ if args.fetch_part:
     expected_size = end - start + 1
     full_wheel = start == 0 and expected_size == entry["bytes"]
     last_error = None
-    for attempt in range(1, 4):
+    transport_etag = entry.get("etag")
+    attempt = 1
+    while attempt <= 3:
         received = part_path.stat().st_size if part_path.exists() else 0
         if received > expected_size:
             raise SystemExit(f"Oversized partial download preserved: {part_path}")
@@ -219,8 +221,8 @@ if args.fetch_part:
         headers = {"User-Agent": "DSAI4207-wheelhouse-v1.2"}
         if not full_wheel or received:
             headers["Range"] = f"bytes={start + received}-{end}"
-        if entry.get("etag") and not entry["etag"].startswith("W/"):
-            headers["If-Match"] = entry["etag"]
+        if transport_etag and not transport_etag.startswith("W/"):
+            headers["If-Match"] = transport_etag
         request = urllib.request.Request(entry["url"], headers=headers)
         try:
             with urllib.request.urlopen(request, context=context, timeout=60) as response:
@@ -245,9 +247,17 @@ if args.fetch_part:
             last_error = None
             break
         except (urllib.error.URLError, OSError, TimeoutError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code == 412 and "If-Match" in headers:
+                # A CDN validator can change even when the locked wheel bytes do not.
+                # Reuse the same range. Assembly still verifies the pinned SHA-256.
+                error.close()
+                transport_etag = None
+                print(f"[RETRY 412] {entry['name']} | retrying without the archived ETag", flush=True)
+                continue
             last_error = error
             if attempt < 3:
                 time.sleep(attempt)
+            attempt += 1
     if last_error:
         raise SystemExit(f"Part retained for resume: {part_path.name}: {last_error}")
     print(f"[PART SAVED] {entry['name']} bytes={start}-{end}", flush=True)

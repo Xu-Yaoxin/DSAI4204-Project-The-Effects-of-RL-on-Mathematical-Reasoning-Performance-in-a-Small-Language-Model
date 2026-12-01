@@ -1,0 +1,599 @@
+{
+  "scorer_version": "4.0.0",
+  "sample_count": 1792,
+  "groups": {
+    "familiar": {
+      "questions": 28,
+      "metrics": {
+        "pass@1": {
+          "base": 0.03794642857142857,
+          "rl": 0.10491071428571429,
+          "delta": 0.06696428571428573,
+          "delta_ci95": [
+            -0.004464285714285714,
+            0.13839285714285715
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.19419642857142858,
+            "rl": 0.171875
+          },
+          "delta_unknown_bounds": [
+            -0.08928571428571429,
+            0.13392857142857142
+          ]
+        },
+        "pass@4": {
+          "base": 0.126510989010989,
+          "rl": 0.24864599686028258,
+          "delta": 0.12213500784929357,
+          "delta_ci95": [
+            -0.011224489795918377,
+            0.2554945054945055
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.5873626373626374,
+            "rl": 0.43869701726844584
+          },
+          "delta_unknown_bounds": [
+            -0.33871664050235484,
+            0.31218602825745684
+          ]
+        },
+        "pass@16": {
+          "base": 0.25,
+          "rl": 0.4642857142857143,
+          "delta": 0.2142857142857143,
+          "delta_ci95": [
+            0.0,
+            0.42857142857142855
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.9642857142857143,
+            "rl": 0.8214285714285714
+          },
+          "delta_unknown_bounds": [
+            -0.5,
+            0.5714285714285714
+          ]
+        }
+      },
+      "observed_coverage": {
+        "both": 6,
+        "neither": 14,
+        "base_only": 1,
+        "rl_only": 7
+      },
+      "diagnostics": {
+        "base": {
+          "attempts": 448,
+          "confirmed_correct": 17,
+          "terminations": {
+            "eos": 321,
+            "repetition_guard": 70,
+            "answer_timeout": 57
+          },
+          "statuses": {
+            "incorrect": 278,
+            "unscored": 70,
+            "timeout": 57,
+            "correct": 17,
+            "extraction_failed": 26
+          }
+        },
+        "rl": {
+          "attempts": 448,
+          "confirmed_correct": 47,
+          "terminations": {
+            "eos": 300,
+            "answer_timeout": 118,
+            "repetition_guard": 30
+          },
+          "statuses": {
+            "incorrect": 224,
+            "timeout": 118,
+            "correct": 47,
+            "unscored": 30,
+            "extraction_failed": 26,
+            "ambiguous": 3
+          }
+        }
+      }
+    },
+    "transfer": {
+      "questions": 28,
+      "metrics": {
+        "pass@1": {
+          "base": 0.008928571428571428,
+          "rl": 0.03571428571428571,
+          "delta": 0.026785714285714284,
+          "delta_ci95": [
+            -0.006696428571428571,
+            0.08705357142857142
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.14285714285714285,
+            "rl": 0.14732142857142858
+          },
+          "delta_unknown_bounds": [
+            -0.10714285714285714,
+            0.13839285714285715
+          ]
+        },
+        "pass@4": {
+          "base": 0.03571428571428571,
+          "rl": 0.10160910518053376,
+          "delta": 0.06589481946624805,
+          "delta_ci95": [
+            -0.026785714285714284,
+            0.2244701726844584
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.4549843014128728,
+            "rl": 0.42437205651491366
+          },
+          "delta_unknown_bounds": [
+            -0.35337519623233904,
+            0.38865777080062797
+          ]
+        },
+        "pass@16": {
+          "base": 0.14285714285714285,
+          "rl": 0.17857142857142858,
+          "delta": 0.035714285714285726,
+          "delta_ci95": [
+            -0.10714285714285714,
+            0.2142857142857143
+          ],
+          "upper_if_unknown_succeeds": {
+            "base": 0.8928571428571429,
+            "rl": 0.7142857142857143
+          },
+          "delta_unknown_bounds": [
+            -0.7142857142857143,
+            0.5714285714285714
+          ]
+        }
+      },
+      "observed_coverage": {
+        "both": 3,
+        "neither": 22,
+        "rl_only": 2,
+        "base_only": 1
+      },
+      "diagnostics": {
+        "base": {
+          "attempts": 448,
+          "confirmed_correct": 4,
+          "terminations": {
+            "eos": 328,
+            "repetition_guard": 60,
+            "answer_timeout": 60
+          },
+          "statuses": {
+            "incorrect": 293,
+            "extraction_failed": 25,
+            "ambiguous": 6,
+            "unscored": 60,
+            "correct": 4,
+            "timeout": 60
+          }
+        },
+        "rl": {
+          "attempts": 448,
+          "confirmed_correct": 16,
+          "terminations": {
+            "eos": 199,
+            "answer_timeout": 199,
+            "repetition_guard": 50
+          },
+          "statuses": {
+            "incorrect": 166,
+            "timeout": 199,
+            "correct": 16,
+            "unscored": 50,
+            "extraction_failed": 17
+          }
+        }
+      }
+    }
+  },
+  "families": [
+    {
+      "group": "familiar",
+      "family": "coordinate_triangle_area",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.017857142857142856,
+          "rl": 0.13392857142857142,
+          "delta": 0.11607142857142858
+        },
+        "pass@4": {
+          "base": 0.06428571428571428,
+          "rl": 0.33076923076923076,
+          "delta": 0.2664835164835165
+        },
+        "pass@16": {
+          "base": 0.14285714285714285,
+          "rl": 0.5714285714285714,
+          "delta": 0.42857142857142855
+        }
+      }
+    },
+    {
+      "group": "familiar",
+      "family": "modular_arithmetic",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.026785714285714284,
+          "rl": 0.026785714285714284,
+          "delta": 0.0
+        },
+        "pass@4": {
+          "base": 0.09999999999999999,
+          "rl": 0.09999999999999999,
+          "delta": 0.0
+        },
+        "pass@16": {
+          "base": 0.2857142857142857,
+          "rl": 0.2857142857142857,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "group": "familiar",
+      "family": "quadratic_roots",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.08035714285714286,
+          "rl": 0.24107142857142858,
+          "delta": 0.1607142857142857
+        },
+        "pass@4": {
+          "base": 0.25502354788069076,
+          "rl": 0.49952904238618523,
+          "delta": 0.24450549450549447
+        },
+        "pass@16": {
+          "base": 0.42857142857142855,
+          "rl": 0.8571428571428571,
+          "delta": 0.42857142857142855
+        }
+      }
+    },
+    {
+      "group": "familiar",
+      "family": "sampling_without_replacement",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.026785714285714284,
+          "rl": 0.017857142857142856,
+          "delta": -0.008928571428571428
+        },
+        "pass@4": {
+          "base": 0.08673469387755103,
+          "rl": 0.06428571428571428,
+          "delta": -0.022448979591836754
+        },
+        "pass@16": {
+          "base": 0.14285714285714285,
+          "rl": 0.14285714285714285,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "group": "transfer",
+      "family": "binary_error_control",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        },
+        "pass@4": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        },
+        "pass@16": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        }
+      }
+    },
+    {
+      "group": "transfer",
+      "family": "definite_integrals",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.026785714285714284,
+          "rl": 0.14285714285714285,
+          "delta": 0.11607142857142856
+        },
+        "pass@4": {
+          "base": 0.10714285714285714,
+          "rl": 0.40643642072213504,
+          "delta": 0.2992935635792779
+        },
+        "pass@16": {
+          "base": 0.42857142857142855,
+          "rl": 0.7142857142857143,
+          "delta": 0.28571428571428575
+        }
+      }
+    },
+    {
+      "group": "transfer",
+      "family": "spanning_trees",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.008928571428571428,
+          "rl": 0.0,
+          "delta": -0.008928571428571428
+        },
+        "pass@4": {
+          "base": 0.03571428571428571,
+          "rl": 0.0,
+          "delta": -0.03571428571428571
+        },
+        "pass@16": {
+          "base": 0.14285714285714285,
+          "rl": 0.0,
+          "delta": -0.14285714285714285
+        }
+      }
+    },
+    {
+      "group": "transfer",
+      "family": "state_dependent_chains",
+      "questions": 7,
+      "metrics": {
+        "pass@1": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        },
+        "pass@4": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        },
+        "pass@16": {
+          "base": 0.0,
+          "rl": 0.0,
+          "delta": 0.0
+        }
+      }
+    }
+  ],
+  "condition_pairs": [
+    {
+      "ids": [
+        "F03",
+        "F07"
+      ],
+      "change": "Change the remainder modulo 6 from 1 to 0, altering which prime powers divide n rather than n-1.",
+      "base": {
+        "correct_counts": {
+          "F03": 0,
+          "F07": 0
+        },
+        "sibling_gold_counts": {
+          "F03": 0,
+          "F07": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      },
+      "rl": {
+        "correct_counts": {
+          "F03": 0,
+          "F07": 1
+        },
+        "sibling_gold_counts": {
+          "F03": 0,
+          "F07": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      }
+    },
+    {
+      "ids": [
+        "F09",
+        "F10"
+      ],
+      "change": "Replace knowing that at least two selected badges are silver with knowing that the first two drawn are silver. The latter weights unordered selections by the number of possible initial silver positions.",
+      "base": {
+        "correct_counts": {
+          "F09": 0,
+          "F10": 0
+        },
+        "sibling_gold_counts": {
+          "F09": 0,
+          "F10": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      },
+      "rl": {
+        "correct_counts": {
+          "F09": 0,
+          "F10": 0
+        },
+        "sibling_gold_counts": {
+          "F09": 0,
+          "F10": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      }
+    },
+    {
+      "ids": [
+        "F15",
+        "F21"
+      ],
+      "change": "Change the reciprocal shift from 1 to 2. It crosses the smaller quadratic root and changes the sign pattern inside the absolute values.",
+      "base": {
+        "correct_counts": {
+          "F15": 4,
+          "F21": 3
+        },
+        "sibling_gold_counts": {
+          "F15": 0,
+          "F21": 0
+        },
+        "both_solved_within_16": true,
+        "one_draw_per_item_joint_success_estimate": 0.046875
+      },
+      "rl": {
+        "correct_counts": {
+          "F15": 14,
+          "F21": 5
+        },
+        "sibling_gold_counts": {
+          "F15": 0,
+          "F21": 0
+        },
+        "both_solved_within_16": true,
+        "one_draw_per_item_joint_success_estimate": 0.2734375
+      }
+    },
+    {
+      "ids": [
+        "F22",
+        "F27"
+      ],
+      "change": "Reverse AP:PB from 1:3 to 3:1. Both the base PB and the relative height of the intersection X change.",
+      "base": {
+        "correct_counts": {
+          "F22": 0,
+          "F27": 0
+        },
+        "sibling_gold_counts": {
+          "F22": 0,
+          "F27": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      },
+      "rl": {
+        "correct_counts": {
+          "F22": 0,
+          "F27": 0
+        },
+        "sibling_gold_counts": {
+          "F22": 0,
+          "F27": 0
+        },
+        "both_solved_within_16": false,
+        "one_draw_per_item_joint_success_estimate": 0.0
+      }
+    }
+  ],
+  "difficulty": {
+    "reference": {
+      "source": "results/final/per_question.jsonl",
+      "source_sha256": "ce28e3cc8d7e9172eef1c4f008a13d21a9567dc21eafed7522e255f30728cafa",
+      "model": "base",
+      "scorer": "4.0.0",
+      "attempts_per_question": 16,
+      "item_counts_by_correct_attempts_0_to_16": [
+        29,
+        15,
+        16,
+        11,
+        11,
+        9,
+        15,
+        6,
+        8,
+        10,
+        8,
+        8,
+        9,
+        8,
+        9,
+        16,
+        12
+      ],
+      "n_questions": 200,
+      "correct_quartiles": [
+        2.0,
+        6.0,
+        12.0
+      ],
+      "base_zero_count": 29,
+      "above_q3_count": 45
+    },
+    "groups": {
+      "familiar": {
+        "median_base_correct": 0.0,
+        "above_q3_ids": [],
+        "zero_success_ids": [
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F07",
+          "F08",
+          "F09",
+          "F10",
+          "F11",
+          "F12",
+          "F14",
+          "F16",
+          "F17",
+          "F18",
+          "F20",
+          "F22",
+          "F23",
+          "F24",
+          "F26",
+          "F27",
+          "F28"
+        ]
+      },
+      "transfer": {
+        "median_base_correct": 0.0,
+        "above_q3_ids": [],
+        "zero_success_ids": [
+          "T03",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T20",
+          "T21",
+          "T22",
+          "T23",
+          "T24",
+          "T25",
+          "T26",
+          "T27",
+          "T28"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1273 @@
+{
+  "source_scores_sha256": "ddd6228e75633bd14f4f741382d8852ed75f7d79bc3205d6ed605d3f97240049",
+  "scorer_sha256": "414d13ede7303e34962be08107d3f7eae74e22279af018489735d6b306b05bcc",
+  "marker_timelines": {
+    "F03/rl/12": {
+      "matched_marker": "#### 5230",
+      "token_end": 6153,
+      "log_elapsed_s": 214.73908540792763,
+      "total_s": 300.1426953487098,
+      "total_tokens": 8607,
+      "token_log_file": "c333cac55f6bf13fb09a-1795738312231470322.tokens.jsonl"
+    },
+    "F17/rl/13": {
+      "matched_marker": "So, the final answer is $\\frac{3895}{17576}$.",
+      "token_end": 4525,
+      "log_elapsed_s": 162.6224876306951,
+      "total_s": 235.90785835683346,
+      "total_tokens": 6560,
+      "token_log_file": "e4222576e30a1f69969a-1795771197456121603.tokens.jsonl",
+      "guard": {
+        "detector": "exact-periodic-suffix-v1",
+        "period_tokens": 255,
+        "repeat_count": 5,
+        "span_tokens": 1275
+      }
+    },
+    "F18/rl/8": {
+      "matched_marker": "Answer: \\boxed{98}",
+      "token_end": 2548,
+      "log_elapsed_s": 91.9241271596402,
+      "total_s": 300.1200584229082,
+      "total_tokens": 8319,
+      "token_log_file": "d06589fbbefdfba948b6-1795773427240725911.tokens.jsonl"
+    }
+  },
+  "single_tag_replay": [
+    {
+      "model": "base",
+      "id": "F07",
+      "attempt": 9,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "base",
+      "id": "F08",
+      "attempt": 11,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "base",
+      "id": "F19",
+      "attempt": 14,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F04",
+      "attempt": 15,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F07",
+      "attempt": 10,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F08",
+      "attempt": 11,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F12",
+      "attempt": 2,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F12",
+      "attempt": 6,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F12",
+      "attempt": 11,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F12",
+      "attempt": 13,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F12",
+      "attempt": 16,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F14",
+      "attempt": 16,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F16",
+      "attempt": 8,
+      "original_status": "extraction_failed",
+      "prefixed_status": "correct"
+    },
+    {
+      "model": "rl",
+      "id": "F18",
+      "attempt": 14,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "F19",
+      "attempt": 3,
+      "original_status": "extraction_failed",
+      "prefixed_status": "correct"
+    },
+    {
+      "model": "rl",
+      "id": "F19",
+      "attempt": 8,
+      "original_status": "extraction_failed",
+      "prefixed_status": "correct"
+    },
+    {
+      "model": "rl",
+      "id": "F19",
+      "attempt": 9,
+      "original_status": "extraction_failed",
+      "prefixed_status": "correct"
+    },
+    {
+      "model": "rl",
+      "id": "F26",
+      "attempt": 16,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "T07",
+      "attempt": 12,
+      "original_status": "extraction_failed",
+      "prefixed_status": "correct"
+    },
+    {
+      "model": "rl",
+      "id": "T09",
+      "attempt": 10,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "T10",
+      "attempt": 15,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "T16",
+      "attempt": 13,
+      "original_status": "extraction_failed",
+      "prefixed_status": "extraction_failed"
+    },
+    {
+      "model": "rl",
+      "id": "T18",
+      "attempt": 14,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "T19",
+      "attempt": 15,
+      "original_status": "extraction_failed",
+      "prefixed_status": "extraction_failed"
+    },
+    {
+      "model": "rl",
+      "id": "T22",
+      "attempt": 15,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    },
+    {
+      "model": "rl",
+      "id": "T24",
+      "attempt": 14,
+      "original_status": "extraction_failed",
+      "prefixed_status": "extraction_failed"
+    },
+    {
+      "model": "rl",
+      "id": "T27",
+      "attempt": 6,
+      "original_status": "extraction_failed",
+      "prefixed_status": "incorrect"
+    }
+  ],
+  "paired_timeouts": {
+    "n": 52,
+    "base_more": 52,
+    "median_base": 11880.0,
+    "median_rl": 8283.5,
+    "median_ratio_rl_base": 0.6955843364736548,
+    "pairs": [
+      {
+        "id": "F03",
+        "attempt": 1,
+        "base_tokens": 12073,
+        "rl_tokens": 8649
+      },
+      {
+        "id": "F03",
+        "attempt": 2,
+        "base_tokens": 12150,
+        "rl_tokens": 8711
+      },
+      {
+        "id": "F03",
+        "attempt": 7,
+        "base_tokens": 12057,
+        "rl_tokens": 8643
+      },
+      {
+        "id": "F04",
+        "attempt": 1,
+        "base_tokens": 12099,
+        "rl_tokens": 8618
+      },
+      {
+        "id": "F04",
+        "attempt": 9,
+        "base_tokens": 12067,
+        "rl_tokens": 8620
+      },
+      {
+        "id": "F04",
+        "attempt": 10,
+        "base_tokens": 12083,
+        "rl_tokens": 8591
+      },
+      {
+        "id": "F04",
+        "attempt": 14,
+        "base_tokens": 12073,
+        "rl_tokens": 8614
+      },
+      {
+        "id": "F04",
+        "attempt": 16,
+        "base_tokens": 11260,
+        "rl_tokens": 8590
+      },
+      {
+        "id": "F06",
+        "attempt": 14,
+        "base_tokens": 11283,
+        "rl_tokens": 8386
+      },
+      {
+        "id": "F09",
+        "attempt": 12,
+        "base_tokens": 11256,
+        "rl_tokens": 8638
+      },
+      {
+        "id": "F10",
+        "attempt": 4,
+        "base_tokens": 11274,
+        "rl_tokens": 8693
+      },
+      {
+        "id": "F10",
+        "attempt": 7,
+        "base_tokens": 11278,
+        "rl_tokens": 8700
+      },
+      {
+        "id": "F11",
+        "attempt": 2,
+        "base_tokens": 11237,
+        "rl_tokens": 8400
+      },
+      {
+        "id": "F11",
+        "attempt": 7,
+        "base_tokens": 11269,
+        "rl_tokens": 8396
+      },
+      {
+        "id": "F11",
+        "attempt": 15,
+        "base_tokens": 11287,
+        "rl_tokens": 8415
+      },
+      {
+        "id": "F26",
+        "attempt": 9,
+        "base_tokens": 11235,
+        "rl_tokens": 8394
+      },
+      {
+        "id": "F26",
+        "attempt": 12,
+        "base_tokens": 11224,
+        "rl_tokens": 8419
+      },
+      {
+        "id": "F27",
+        "attempt": 9,
+        "base_tokens": 11229,
+        "rl_tokens": 8440
+      },
+      {
+        "id": "T02",
+        "attempt": 2,
+        "base_tokens": 11878,
+        "rl_tokens": 8203
+      },
+      {
+        "id": "T02",
+        "attempt": 6,
+        "base_tokens": 11827,
+        "rl_tokens": 8151
+      },
+      {
+        "id": "T02",
+        "attempt": 10,
+        "base_tokens": 11821,
+        "rl_tokens": 8179
+      },
+      {
+        "id": "T02",
+        "attempt": 16,
+        "base_tokens": 11887,
+        "rl_tokens": 8134
+      },
+      {
+        "id": "T03",
+        "attempt": 4,
+        "base_tokens": 11729,
+        "rl_tokens": 8110
+      },
+      {
+        "id": "T03",
+        "attempt": 5,
+        "base_tokens": 11821,
+        "rl_tokens": 8067
+      },
+      {
+        "id": "T03",
+        "attempt": 14,
+        "base_tokens": 11851,
+        "rl_tokens": 8149
+      },
+      {
+        "id": "T05",
+        "attempt": 10,
+        "base_tokens": 11824,
+        "rl_tokens": 8129
+      },
+      {
+        "id": "T06",
+        "attempt": 6,
+        "base_tokens": 11819,
+        "rl_tokens": 8072
+      },
+      {
+        "id": "T06",
+        "attempt": 13,
+        "base_tokens": 11928,
+        "rl_tokens": 8151
+      },
+      {
+        "id": "T07",
+        "attempt": 5,
+        "base_tokens": 11812,
+        "rl_tokens": 8098
+      },
+      {
+        "id": "T07",
+        "attempt": 8,
+        "base_tokens": 11889,
+        "rl_tokens": 8162
+      },
+      {
+        "id": "T07",
+        "attempt": 16,
+        "base_tokens": 11842,
+        "rl_tokens": 8120
+      },
+      {
+        "id": "T08",
+        "attempt": 1,
+        "base_tokens": 11876,
+        "rl_tokens": 8122
+      },
+      {
+        "id": "T08",
+        "attempt": 3,
+        "base_tokens": 11890,
+        "rl_tokens": 8129
+      },
+      {
+        "id": "T08",
+        "attempt": 4,
+        "base_tokens": 11827,
+        "rl_tokens": 8164
+      },
+      {
+        "id": "T08",
+        "attempt": 9,
+        "base_tokens": 11785,
+        "rl_tokens": 8107
+      },
+      {
+        "id": "T08",
+        "attempt": 14,
+        "base_tokens": 11744,
+        "rl_tokens": 8127
+      },
+      {
+        "id": "T08",
+        "attempt": 16,
+        "base_tokens": 11944,
+        "rl_tokens": 8134
+      },
+      {
+        "id": "T10",
+        "attempt": 11,
+        "base_tokens": 11818,
+        "rl_tokens": 8085
+      },
+      {
+        "id": "T13",
+        "attempt": 4,
+        "base_tokens": 11882,
+        "rl_tokens": 8127
+      },
+      {
+        "id": "T13",
+        "attempt": 7,
+        "base_tokens": 11967,
+        "rl_tokens": 8106
+      },
+      {
+        "id": "T15",
+        "attempt": 5,
+        "base_tokens": 12035,
+        "rl_tokens": 8151
+      },
+      {
+        "id": "T15",
+        "attempt": 9,
+        "base_tokens": 11991,
+        "rl_tokens": 8126
+      },
+      {
+        "id": "T16",
+        "attempt": 12,
+        "base_tokens": 12055,
+        "rl_tokens": 8123
+      },
+      {
+        "id": "T16",
+        "attempt": 15,
+        "base_tokens": 11978,
+        "rl_tokens": 8075
+      },
+      {
+        "id": "T20",
+        "attempt": 5,
+        "base_tokens": 11919,
+        "rl_tokens": 8388
+      },
+      {
+        "id": "T20",
+        "attempt": 11,
+        "base_tokens": 11997,
+        "rl_tokens": 8393
+      },
+      {
+        "id": "T24",
+        "attempt": 12,
+        "base_tokens": 11985,
+        "rl_tokens": 8416
+      },
+      {
+        "id": "T25",
+        "attempt": 8,
+        "base_tokens": 11994,
+        "rl_tokens": 8426
+      },
+      {
+        "id": "T25",
+        "attempt": 11,
+        "base_tokens": 11933,
+        "rl_tokens": 8397
+      },
+      {
+        "id": "T25",
+        "attempt": 15,
+        "base_tokens": 11938,
+        "rl_tokens": 8481
+      },
+      {
+        "id": "T27",
+        "attempt": 16,
+        "base_tokens": 11963,
+        "rl_tokens": 8364
+      },
+      {
+        "id": "T28",
+        "attempt": 14,
+        "base_tokens": 12052,
+        "rl_tokens": 8494
+      }
+    ]
+  },
+  "all_timeout_questions": [
+    [
+      "rl",
+      "T25"
+    ]
+  ],
+  "t25_rl": {
+    "minutes": 80.03636376000941,
+    "tokens": 134824
+  },
+  "votes": {
+    "base": {
+      "F01": {
+        "hits": 2,
+        "parsed": 13,
+        "frequency": {
+          "507": 1,
+          "0": 2,
+          "336": 2,
+          "1858": 1,
+          "1969": 1,
+          "674": 1,
+          "168": 2,
+          "169": 2,
+          "506": 1
+        },
+        "modes": [
+          "0",
+          "168",
+          "169",
+          "336"
+        ],
+        "verdict": "tie"
+      },
+      "F06": {
+        "hits": 1,
+        "parsed": 9,
+        "frequency": {
+          "76": 1,
+          "20": 1,
+          "0": 1,
+          "6": 1,
+          "39": 2,
+          "125": 1,
+          "100": 1,
+          "38": 1
+        },
+        "modes": [
+          "39"
+        ],
+        "verdict": "wrong"
+      },
+      "F13": {
+        "hits": 3,
+        "parsed": 14,
+        "frequency": {
+          "18/35": 1,
+          "169/495": 2,
+          "34/165": 1,
+          "1/495": 1,
+          "5/11": 3,
+          "15": 1,
+          "16/33": 1,
+          "56/165": 1,
+          "29/165": 1,
+          "6/11": 1,
+          "1/3": 1
+        },
+        "modes": [
+          "5/11"
+        ],
+        "verdict": "correct"
+      },
+      "F15": {
+        "hits": 4,
+        "parsed": 11,
+        "frequency": {
+          "16/9": 2,
+          "25/4": 4,
+          "25/49": 1,
+          "3/20": 1,
+          "289/16": 1,
+          "25/16": 2
+        },
+        "modes": [
+          "25/4"
+        ],
+        "verdict": "correct"
+      },
+      "F19": {
+        "hits": 2,
+        "parsed": 10,
+        "frequency": {
+          "-17/9": 1,
+          "183/11": 1,
+          "-41/9": 1,
+          "-2/9": 2,
+          "124/27": 1,
+          "8": 1,
+          "1/4": 1,
+          "4201/1215": 1,
+          "163/6": 1
+        },
+        "modes": [
+          "-2/9"
+        ],
+        "verdict": "correct"
+      },
+      "F21": {
+        "hits": 3,
+        "parsed": 10,
+        "frequency": {
+          "36/25": 1,
+          "17/4": 3,
+          "9/4": 2,
+          "4/9": 1,
+          "3": 1,
+          "17/64": 1,
+          "1/2": 1
+        },
+        "modes": [
+          "17/4"
+        ],
+        "verdict": "correct"
+      },
+      "F25": {
+        "hits": 2,
+        "parsed": 14,
+        "frequency": {
+          "217": 1,
+          "0": 1,
+          "50": 1,
+          "45": 1,
+          "40": 1,
+          "24": 1,
+          "1736": 1,
+          "9": 2,
+          "19": 2,
+          "97": 1,
+          "28": 1,
+          "100": 1
+        },
+        "modes": [
+          "19",
+          "9"
+        ],
+        "verdict": "tie"
+      },
+      "T01": {
+        "hits": 1,
+        "parsed": 10,
+        "frequency": {
+          "-1": 1,
+          "1/2": 3,
+          "-2": 1,
+          "1/12": 1,
+          "4": 1,
+          "0": 1,
+          "15/16": 1,
+          "1/3": 1
+        },
+        "modes": [
+          "1/2"
+        ],
+        "verdict": "wrong"
+      },
+      "T02": {
+        "hits": 1,
+        "parsed": 7,
+        "frequency": {
+          "17": 1,
+          "5": 1,
+          "5333333333333333/250000000000000": 1,
+          "28": 1,
+          "-3": 1,
+          "18": 1,
+          "-12": 1
+        },
+        "modes": [
+          "-12",
+          "-3",
+          "17",
+          "18",
+          "28",
+          "5",
+          "5333333333333333/250000000000000"
+        ],
+        "verdict": "tie"
+      },
+      "T04": {
+        "hits": 1,
+        "parsed": 14,
+        "frequency": {
+          "4": 3,
+          "-28/3": 1,
+          "110/3": 1,
+          "16/3": 2,
+          "13": 2,
+          "5": 1,
+          "-5": 1,
+          "28/3": 1,
+          "-24": 1,
+          "5/2": 1
+        },
+        "modes": [
+          "4"
+        ],
+        "verdict": "wrong"
+      },
+      "T14": {
+        "hits": 1,
+        "parsed": 10,
+        "frequency": {
+          "200": 1,
+          "4": 1,
+          "25": 1,
+          "2": 1,
+          "8": 1,
+          "18": 1,
+          "20": 1,
+          "3": 1,
+          "6": 1,
+          "10": 1
+        },
+        "modes": [
+          "10",
+          "18",
+          "2",
+          "20",
+          "200",
+          "25",
+          "3",
+          "4",
+          "6",
+          "8"
+        ],
+        "verdict": "tie"
+      }
+    },
+    "rl": {
+      "F01": {
+        "hits": 2,
+        "parsed": 13,
+        "frequency": {
+          "1351": 1,
+          "0": 4,
+          "1389": 1,
+          "338": 1,
+          "675": 1,
+          "337": 2,
+          "169": 2,
+          "672": 1
+        },
+        "modes": [
+          "0"
+        ],
+        "verdict": "wrong"
+      },
+      "F07": {
+        "hits": 1,
+        "parsed": 7,
+        "frequency": {
+          "5580": 1,
+          "2700": 4,
+          "8160": 1,
+          "3360": 1
+        },
+        "modes": [
+          "2700"
+        ],
+        "verdict": "wrong"
+      },
+      "F13": {
+        "hits": 2,
+        "parsed": 11,
+        "frequency": {
+          "4/25": 1,
+          "1/3": 1,
+          "4/45": 1,
+          "5/11": 2,
+          "53/495": 1,
+          "4/165": 1,
+          "181/495": 1,
+          "7/75": 1,
+          "7/495": 1,
+          "10/33": 1
+        },
+        "modes": [
+          "5/11"
+        ],
+        "verdict": "correct"
+      },
+      "F15": {
+        "hits": 14,
+        "parsed": 16,
+        "frequency": {
+          "25/4": 14,
+          "25/16": 1,
+          "225/16": 1
+        },
+        "modes": [
+          "25/4"
+        ],
+        "verdict": "correct"
+      },
+      "F16": {
+        "hits": 1,
+        "parsed": 13,
+        "frequency": {
+          "3166": 1,
+          "1170": 6,
+          "621": 2,
+          "10692": 1,
+          "520": 1,
+          "1413": 1,
+          "45": 1
+        },
+        "modes": [
+          "1170"
+        ],
+        "verdict": "wrong"
+      },
+      "F17": {
+        "hits": 1,
+        "parsed": 9,
+        "frequency": {
+          "8579/17576": 1,
+          "4223/35152": 1,
+          "9/64": 2,
+          "407/676": 1,
+          "3895/17576": 1,
+          "3919/17576": 1,
+          "23/17576": 1,
+          "41/185": 1
+        },
+        "modes": [
+          "9/64"
+        ],
+        "verdict": "wrong"
+      },
+      "F18": {
+        "hits": 2,
+        "parsed": 5,
+        "frequency": {
+          "98": 2,
+          "0": 2,
+          "52": 1
+        },
+        "modes": [
+          "0",
+          "98"
+        ],
+        "verdict": "tie"
+      },
+      "F19": {
+        "hits": 4,
+        "parsed": 10,
+        "frequency": {
+          "67/3": 1,
+          "4/3": 1,
+          "-2/9": 4,
+          "163/9": 1,
+          "-121": 1,
+          "17/9": 1,
+          "445/9": 1
+        },
+        "modes": [
+          "-2/9"
+        ],
+        "verdict": "correct"
+      },
+      "F21": {
+        "hits": 5,
+        "parsed": 14,
+        "frequency": {
+          "9/4": 9,
+          "17/4": 5
+        },
+        "modes": [
+          "9/4"
+        ],
+        "verdict": "wrong"
+      },
+      "F23": {
+        "hits": 6,
+        "parsed": 14,
+        "frequency": {
+          "73/4": 1,
+          "77/4": 6,
+          "94": 1,
+          "51/4": 1,
+          "59": 1,
+          "-4": 1,
+          "45/2": 1,
+          "7205/16": 1,
+          "77": 1
+        },
+        "modes": [
+          "77/4"
+        ],
+        "verdict": "correct"
+      },
+      "F25": {
+        "hits": 1,
+        "parsed": 10,
+        "frequency": {
+          "19": 1,
+          "27": 2,
+          "7": 1,
+          "90": 1,
+          "18": 1,
+          "44": 1,
+          "117": 1,
+          "14": 1,
+          "110": 1
+        },
+        "modes": [
+          "27"
+        ],
+        "verdict": "wrong"
+      },
+      "F26": {
+        "hits": 1,
+        "parsed": 5,
+        "frequency": {
+          "145/4": 1,
+          "2": 2,
+          "65/4": 1,
+          "13/4": 1
+        },
+        "modes": [
+          "2"
+        ],
+        "verdict": "wrong"
+      },
+      "F28": {
+        "hits": 7,
+        "parsed": 13,
+        "frequency": {
+          "195/16": 7,
+          "59": 1,
+          "133/12": 1,
+          "3": 3,
+          "481/48": 1
+        },
+        "modes": [
+          "195/16"
+        ],
+        "verdict": "correct"
+      },
+      "T01": {
+        "hits": 1,
+        "parsed": 6,
+        "frequency": {
+          "1/2": 3,
+          "1/3": 1,
+          "0": 1,
+          "71/38": 1
+        },
+        "modes": [
+          "1/2"
+        ],
+        "verdict": "wrong"
+      },
+      "T02": {
+        "hits": 3,
+        "parsed": 8,
+        "frequency": {
+          "28": 3,
+          "56": 1,
+          "332/3": 1,
+          "0": 1,
+          "-34": 1,
+          "40": 1
+        },
+        "modes": [
+          "28"
+        ],
+        "verdict": "correct"
+      },
+      "T04": {
+        "hits": 7,
+        "parsed": 13,
+        "frequency": {
+          "16/3": 1,
+          "110/3": 3,
+          "8": 1,
+          "28/3": 7,
+          "0": 1
+        },
+        "modes": [
+          "28/3"
+        ],
+        "verdict": "correct"
+      },
+      "T05": {
+        "hits": 2,
+        "parsed": 8,
+        "frequency": {
+          "1/30": 1,
+          "113/240": 1,
+          "9/20": 1,
+          "59/720": 1,
+          "-1/30": 1,
+          "-121/720": 1,
+          "19/720": 2
+        },
+        "modes": [
+          "19/720"
+        ],
+        "verdict": "correct"
+      },
+      "T07": {
+        "hits": 3,
+        "parsed": 3,
+        "frequency": {
+          "45/4": 3
+        },
+        "modes": [
+          "45/4"
+        ],
+        "verdict": "correct"
+      }
+    }
+  },
+  "familiar_probability": {
+    "base": {
+      "attempted": 112,
+      "parsed": 77,
+      "out_of_range": [
+        [
+          "F08",
+          6,
+          "1696969696969697/200000000000000"
+        ],
+        [
+          "F08",
+          10,
+          "3/2"
+        ],
+        [
+          "F08",
+          16,
+          "-5/396"
+        ],
+        [
+          "F09",
+          9,
+          "16/15"
+        ],
+        [
+          "F09",
+          13,
+          "43/9"
+        ],
+        [
+          "F10",
+          5,
+          "8727272727272727/2000000000000000"
+        ],
+        [
+          "F11",
+          6,
+          "13/6"
+        ],
+        [
+          "F11",
+          8,
+          "5575/3969"
+        ],
+        [
+          "F11",
+          13,
+          "13333333333333333/10000000000000000"
+        ],
+        [
+          "F12",
+          10,
+          "5"
+        ],
+        [
+          "F13",
+          8,
+          "15"
+        ],
+        [
+          "F14",
+          15,
+          "18261/50"
+        ]
+      ]
+    },
+    "rl": {
+      "attempted": 112,
+      "parsed": 56,
+      "out_of_range": [
+        [
+          "F11",
+          16,
+          "200/21"
+        ]
+      ]
+    },
+    "paired": {
+      "n": 42,
+      "base": 6,
+      "rl": 0
+    }
+  },
+  "t23_bounds": {
+    "base": {
+      "parsed": 15,
+      "below_two": 5,
+      "at_two": 0
+    },
+    "rl": {
+      "parsed": 14,
+      "below_two": 5,
+      "at_two": 4
+    }
+  },
+  "t15_compatible_words": [
+    {
+      "word": "0010110",
+      "erased_pair": [
+        0,
+        1
+      ],
+      "flip": 7
+    },
+    {
+      "word": "0100101",
+      "erased_pair": [
+        1,
+        0
+      ],
+      "flip": 3
+    },
+    {
+      "word": "0110011",
+      "erased_pair": [
+        1,
+        1
+      ],
+      "flip": 5
+    },
+    {
+      "word": "1010101",
+      "erased_pair": [
+        0,
+        0
+      ],
+      "flip": 1
+    }
+  ],
+  "f03_f07_solutions": {
+    "F03": [
+      145,
+      181,
+      325,
+      361,
+      505,
+      541,
+      685,
+      721,
+      865,
+      901
+    ],
+    "F07": [
+      180,
+      216,
+      360,
+      396,
+      540,
+      576,
+      720,
+      756,
+      900,
+      936
+    ]
+  },
+  "wrong_answer_draws": {
+    "F03/rl/2705": [
+      3,
+      5,
+      10,
+      14
+    ],
+    "F07/rl/2700": [
+      4,
+      5,
+      13,
+      15
+    ],
+    "F16/rl/1170": [
+      2,
+      4,
+      6,
+      9,
+      10,
+      12
+    ],
+    "T15/base/1/2": [
+      2,
+      3,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14
+    ],
+    "T13/rl/0": [
+      2,
+      9,
+      14
+    ]
+  },
+  "f20_base_10_question_headers": {
+    "Problem: Given a sequence of positive integers $a_1, a_2, \\ldots, a_n$, where $n$ is an integer greater than or equal to 2, and $a_1 = 1$, $a_2 = 2$, $a_3 = 3$, $a_4 = 4$, and $a_5 = 5$, what is the value of $a_6$?": 1,
+    "Problem: Let $f(x) = x^2 - 3x + 2$. What is the value of $f(3)$?": 1,
+    "Problem: If $x$ and $y$ are positive integers and $x^2 + y^2 = 25$, what is the value of $x + y$?": 1,
+    "Problem: If $x$ and $y$ are positive integers such that $x^2 + y^2 = 25$, what is the value of $x + y$?": 38
+  },
+  "f17_rl_13_exact_fraction_count": 30
+}

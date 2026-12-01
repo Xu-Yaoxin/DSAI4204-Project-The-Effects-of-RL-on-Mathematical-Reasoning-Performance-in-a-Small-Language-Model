@@ -1,0 +1,100 @@
+To find the greatest possible area of triangle ABC, we use the formula for the area of a triangle given three points:
+
+$$
+\text{Area} = \frac{1}{2} \left| x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2) \right|
+$$
+
+Let A = (2,1), B = (8,4), and C = (t, t^2 - 4t + 1) for $ 0 \leq t \leq 4 $.
+
+Substitute the coordinates into the area formula:
+
+$$
+\text{Area} = \frac{1}{2} \left| 2(4 - (t^2 - 4t + 1)) + 8((t^2 - 4t + 1) - 1) + t(1 - 4) \right|
+$$
+
+Simplify each term:
+
+- $ 4 - (t^2 - 4t + 1) = 4 - t^2 + 4t - 1 = -t^2 + 4t + 3 $
+- $ t^2 - 4t + 1 - 1 = t^2 - 4t $
+- $ 1 - 4 = -3 $
+
+So the expression becomes:
+
+$$
+\text{Area} = \frac{1}{2} \left| 2(-t^2 + 4t + 3) + 8(t^2 - 4t) - 3t \right|
+$$
+
+Expand:
+
+$$
+= \frac{1}{2} \left| -2t^2 + 8t + 6 + 8t^2 - 32t - 3t \right|
+$$
+
+Combine like terms:
+
+$$
+= \frac{1}{2} \left| 6t^2 - 25t + 6 \right|
+$$
+
+Since $ t \in [0, 4] $, we check the sign of $ 6t^2 - 25t + 6 $. The quadratic opens upwards, so it may be negative over some interval. We find its roots:
+
+$$
+6t^2 - 25t + 6 = 0 \Rightarrow t = \frac{25 \pm \sqrt{625 - 144}}{12} = \frac{25 \pm \sqrt{481}}{12}
+$$
+
+Approximate $ \sqrt{481} \approx 21.93 $, so roots are approximately:
+
+- $ t \approx \frac{25 - 21.93}{12} \approx 0.26 $
+- $ t \approx \frac{25 + 21.93}{12} \approx 4.33 $
+
+Thus, $ 6t^2 - 25t + 6 < 0 $ on $ (0.26, 4.33) $, which overlaps with $ [0, 4] $. So $ |6t^2 - 25t + 6| = -(6t^2 - 25t + 6) $ on this interval.
+
+Therefore, the area function becomes:
+
+$$
+\text{Area} = \frac{1}{2} \left( -6t^2 + 25t - 6 \right)
+$$
+
+This is a downward-opening parabola in $ t $, so its maximum occurs at the vertex:
+
+$$
+t = \frac{-b}{2a} = \frac{25}{12} \approx 2.083
+$$
+
+This value lies in $ [0, 4] $, so it is valid.
+
+Now compute the maximum area:
+
+$$
+\text{Max Area} = \frac{1}{2} \left( -6\left(\frac{25}{12}\right)^2 + 25\left(\frac{25}{12}\right) - 6 \right)
+$$
+
+First compute $ \left(\frac{25}{12}\right)^2 = \frac{625}{144} $
+
+Then:
+
+$$
+-6 \cdot \frac{625}{144} = -\frac{3750}{144} = -\frac{625}{24}
+$$
+
+$$
+25 \cdot \frac{25}{12} = \frac{625}{12}
+$$
+
+So:
+
+$$
+\text{Max Area} = \frac{1}{2} \left( -\frac{625}{24} + \frac{625}{12} - 6 \right)
+$$
+
+Convert $ \frac{625}{12} $ to $ \frac{1250}{24} $, and $ 6 = \frac{144}{24} $:
+
+$$
+= \frac{1}{2} \left( -\frac{625}{24} + \frac{1250}{24} - \frac{144}{24} \right)
+= \frac{1}{2} \left( \frac{481}{24} \right)
+= \frac{481}{48}
+$$
+
+Thus, the greatest possible area of triangle ABC is $ \frac{481}{48} $.
+
+#### \frac{481}{48}<|endoftext|>

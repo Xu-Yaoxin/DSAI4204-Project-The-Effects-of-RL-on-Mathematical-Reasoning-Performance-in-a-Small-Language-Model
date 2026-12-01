@@ -1,0 +1,1214 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>F21 · 二次方程的根</title><style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;color:#192c35;font:16px/1.65 system-ui,-apple-system,'PingFang SC',sans-serif;background:#fafaf7}main{max-width:1080px;margin:auto;padding:26px 34px 72px}a{color:#075f67;text-underline-offset:.18em}a:hover,summary:hover{color:#003e47}a:focus-visible,summary:focus-visible{outline:3px solid #d88e22;outline-offset:4px}nav{display:flex;gap:1.2em;flex-wrap:wrap}h1{font-size:2rem;line-height:1.16;margin:.8em 0 .3em}h2{font-size:1.45rem;margin:1.6em 0 .5em}h3{font-size:1rem;margin:1.2em 0 .3em}p{margin:.3em 0 .8em}.muted,.meta{color:#445a62}.fixed{font-variant-numeric:tabular-nums}.prompt{font-size:1.12rem}.source,.original,.prompt,.evidence{white-space:pre-wrap;overflow-wrap:anywhere}.original,.source{font: .95rem/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}.entry{border-top:1px solid #cbd6d5;background:#fff}.entry:last-child{border-bottom:1px solid #cbd6d5}summary{padding:.72em 1em;cursor:pointer}summary::marker{color:#34666e}.detail{padding:.15em 1em 1.2em}.detail h3,.gold{color:#224e59}.source{display:block}.entry[open] summary{background:#e6f1ef}.detail .meta{font-size:.87rem}.content{margin-bottom:1.1em}section{scroll-margin-top:1rem}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}td,th{text-align:left;border-bottom:1px solid #d2dad7;padding:.45em .65em;white-space:nowrap}th{background:#edf2ee}.num{text-align:right;font-variant-numeric:tabular-nums}.gold-text{font-weight:700}.band{margin:1em 0 1.35em;border-left:3px solid #2c767a;padding:.15em .9em;background:#eff5f0}.tag{color:#234850}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}@media(max-width:680px){main{padding:18px 12px 50px}h1{font-size:1.65rem}summary{padding:.7em .5em}.detail{padding:0 .6em 1em}td,th{padding:.35em .45em}}</style></head><body><main><nav aria-label="题目导航"><a href="index.html">全部 56 题</a><a href="F20.html">上一题 F20</a><a href="F22.html">下一题 F22</a></nav><h1>F21 · 二次方程的根</h1><p class="muted">熟悉题型 · quadratic_roots</p><h2>题目与参考解答</h2><div class="prompt" lang="en">The roots of x^2-7x+8=0 are r and s. What is (|1/(r-2)|+|1/(s-2)|)^2?</div><div class="band"><div class="gold">标准答案</div><div class="gold-text">17/4</div></div><details><summary>参考推导与题库解法</summary><div class="detail"><div class="source" lang="en">For u=1/(r-a), v=1/(s-a), uv=1/(a^2-7a+8) and u+v=(7-2a)/(a^2-7a+8). The transformed roots have sum -3/2 and product -1/2, so their signs differ; the answer is (-3/2)^2-4(-1/2)=17/4. Alternatively r,s=(7±sqrt(17))/2; locate each relative to the shift, rationalize the reciprocals and take the absolute values with the corresponding signs.</div><p lang="en"><b>symmetric_reciprocals</b> · Obtains the sum and product of the reciprocals from the coefficients and uses their signs.</p><p lang="en"><b>explicit_radicals</b> · Computes both roots, locates them relative to the shift, and evaluates the absolute reciprocal sum.</p></div></details><h2>32 份模型原答</h2><nav aria-label="模型"><a href="#base">Base · 16 次</a><a href="#rl">RL · 16 次</a></nav><section id="base"><h2>Base</h2><p class="muted fixed">原评分命中 3/16 · 按推导确认解出 2/16</p><details class="entry" id="base-01"><summary><b>第 01 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 1123179414　·　203 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working:  So the roots are r = 5 and s = 2. Now we need to find |1/(r-2)|+|1/(s-2)|. Since r-2 = 5-2 = 3 and s-2 = 2-2 = 0, we have |1/(r-2)| = 1/3 and |1/(s-2)| = ∞.  … End:  1/3 and |1/(s-2)| = ∞. Therefore, |1/(r-2)|+|1/(s-2)| = ∞. Finally, (|1/(r-2)|+|1/(s-2)|)^2 = ∞^2 = ∞. The answer is: #### ∞</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 321 行 · raw_text</p><div class="original" data-attempt="base-01" lang="en">We start by finding the roots of the quadratic equation x^2-7x+8=0.
+Using the quadratic formula, we get x = (7 ± √(49-32))/2 = (7 ± 3)/2.
+So the roots are r = 5 and s = 2.
+Now we need to find |1/(r-2)|+|1/(s-2)|.
+Since r-2 = 5-2 = 3 and s-2 = 2-2 = 0, we have |1/(r-2)| = 1/3 and |1/(s-2)| = ∞.
+Therefore, |1/(r-2)|+|1/(s-2)| = ∞.
+Finally, (|1/(r-2)|+|1/(s-2)|)^2 = ∞^2 = ∞.
+The answer is: #### ∞&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-02"><summary><b>第 02 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 840564194　·　247 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working:  so the roots are r=4 and s=2. Now, we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2. We know that r=4 and s=2, so we can substitute these values into the … End: he right, 1/(s-2) approaches +∞. Therefore, the expression (|1/(r-2)|+|1/(s-2)|)^2 is undefined. Final Answer: #### undefined</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 322 行 · raw_text</p><div class="original" data-attempt="base-02" lang="en">First, we find the roots of the quadratic equation x^2-7x+8=0. We can factor this equation as (x-4)(x-2)=0, so the roots are r=4 and s=2.
+
+Now, we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2.
+
+We know that r=4 and s=2, so we can substitute these values into the expression:
+
+(|1/(4-2)|+|1/(2-2)|)^2
+
+= (|1/2|+|1/0|)^2
+
+= (1/2+∞)^2
+
+Since 1/0 is undefined, we need to find the limit as s approaches 2 from both sides.
+
+As s approaches 2 from the left, 1/(s-2) approaches -∞, and as s approaches 2 from the right, 1/(s-2) approaches +∞.
+
+Therefore, the expression (|1/(r-2)|+|1/(s-2)|)^2 is undefined.
+
+Final Answer: #### undefined&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-03"><summary><b>第 03 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 36/25　·　终止 eos　·　采样种子 3333126849　·　502 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working:  (7 + sqrt(17)) / 2 and s = (7 - sqrt(17)) / 2. Now we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2. We can simplify this expression as follows: |1/(r-2) … End: rt(17))/5+(3-sqrt(17))/5 = 6/5 Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is (6/5)^2 = 36/25 = 1.44. The answer is: 1.44</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 323 行 · raw_text</p><div class="original" data-attempt="base-03" lang="en">We start by finding the roots of the quadratic equation x^2-7x+8=0.
+Using the quadratic formula, we get:
+x = (-b ± sqrt(b^2-4ac)) / 2a
+x = (7 ± sqrt(49-32)) / 2
+x = (7 ± sqrt(17)) / 2
+So the roots are r = (7 + sqrt(17)) / 2 and s = (7 - sqrt(17)) / 2.
+Now we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2.
+We can simplify this expression as follows:
+|1/(r-2)|+|1/(s-2)| = |1/((7+sqrt(17))/2 - 2)|+|1/((7-sqrt(17))/2 - 2)|
+= |1/((7+sqrt(17))-4)/2|+|1/((7-sqrt(17))-4)/2|
+= |1/((3+sqrt(17))/2)|+|1/((3-sqrt(17))/2)|
+= |2/(3+sqrt(17))|+|2/(3-sqrt(17))|
+= |2(3-sqrt(17))/((3+sqrt(17))(3-sqrt(17)))|+|2(3+sqrt(17))/((3+sqrt(17))(3-sqrt(17)))|
+= |2(3-sqrt(17))/(-10)|+|2(3+sqrt(17))/(-10)|
+= |-(3-sqrt(17))/5|+|-(3+sqrt(17))/5|
+= |3-sqrt(17)|/5+|3+sqrt(17)|/5
+= (3+sqrt(17))/5+(3-sqrt(17))/5
+= 6/5
+Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is (6/5)^2 = 36/25 = 1.44.
+The answer is: 1.44&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-04"><summary><b>第 04 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 545750532　·　781 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 324 行 · raw_text</p><div class="original" data-attempt="base-04" lang="en">First, find the roots of x^2-7x+8=0.
+We can use the quadratic formula: x = (-b ± √(b^2-4ac))/2a.
+In this case, a=1, b=-7, and c=8.
+So, x = (7 ± √(49-32))/2 = (7 ± √17)/2.
+Therefore, the roots are r = (7+√17)/2 and s = (7-√17)/2.
+
+Now, we need to find (|1/(r-2)|+|1/(s-2)|)^2.
+First, let's find r-2 and s-2.
+r-2 = (7+√17)/2 - 2 = (7+√17-4)/2 = (3+√17)/2.
+s-2 = (7-√17)/2 - 2 = (7-√17-4)/2 = (3-√17)/2.
+
+Now, let's find |1/(r-2)| and |1/(s-2)|.
+|1/(r-2)| = |(2/(3+√17))| = 2/|3+√17|.
+|1/(s-2)| = |(2/(3-√17))| = 2/|3-√17|.
+
+Now, let's add these two expressions:
+|1/(r-2)|+|1/(s-2)| = 2/|3+√17| + 2/|3-√17|.
+
+Since 3+√17 is positive and 3-√17 is negative, we can simplify this expression:
+|1/(r-2)|+|1/(s-2)| = 2/(3+√17) - 2/(3-√17).
+
+To simplify this expression, we can multiply the numerator and denominator of the first fraction by the conjugate of the denominator:
+2/(3+√17) = 2(3-√17)/((3+√17)(3-√17)) = 2(3-√17)/(9-17) = 2(3-√17)/(-8) = -(3-√17)/4.
+
+Similarly, we can simplify the second fraction:
+2/(3-√17) = 2(3+√17)/((3-√17)(3+√17)) = 2(3+√17)/(9-17) = 2(3+√17)/(-8) = -(3+√17)/4.
+
+Therefore, |1/(r-2)|+|1/(s-2)| = -(3-√17)/4 - (-(3+√17)/4) = -(3-√17)/4 + (3+√17)/4 = (3+√17-3+√17)/4 = 2√17/4 = √17/2.
+
+Finally, we can square this expression to find (|1/(r-2)|+|1/(s-2)|)^2:
+(|1/(r-2)|+|1/(s-2)|)^2 = (√17/2)^2 = 17/4 = 4.25.
+
+Therefore, the final numerical answer is #### 4.25.
+
+Final Answer: #### 4.25&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-05"><summary><b>第 05 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 3462307984　·　230 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: /(s-2)|)^2. Since r = 5 and s = 2, we have: |r-2| = |5-2| = 3 |s-2| = |2-2| = 0 So, (|1/(r-2)|+|1/(s-2)|)^2 = (|1/3|+|1/0|)^2 = (1/3 + ∞)^2 = ∞ Therefore, the … End: r-2)|+|1/(s-2)|)^2 = (|1/3|+|1/0|)^2 = (1/3 + ∞)^2 = ∞ Therefore, the answer is #### infinity. &lt;answer&gt;#### infinity&lt;/answer&gt;</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 325 行 · raw_text</p><div class="original" data-attempt="base-05" lang="en">We start with the quadratic equation x^2-7x+8=0.
+Using the quadratic formula, we find the roots r and s:
+r = (7 + sqrt(7^2 - 4*1*8))/2 = (7 + sqrt(9))/2 = (7 + 3)/2 = 5
+s = (7 - sqrt(9))/2 = (7 - 3)/2 = 2
+
+Now we need to find (|1/(r-2)|+|1/(s-2)|)^2.
+Since r = 5 and s = 2, we have:
+|r-2| = |5-2| = 3
+|s-2| = |2-2| = 0
+
+So, (|1/(r-2)|+|1/(s-2)|)^2 = (|1/3|+|1/0|)^2 = (1/3 + ∞)^2 = ∞
+
+Therefore, the answer is #### infinity.
+
+&lt;answer&gt;#### infinity&lt;/answer&gt;&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-06"><summary><b>第 06 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 2305406375　·　593 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: 7 and 3 - √17 are both positive, we can remove the absolute values: |1/(r-2)| = 2/(3 + √17) |1/(s-2)| = 2/(3 - √17) Now, let&#x27;s add these two values: |1/(r-2)| … End: his value, the negative sign doesn&#x27;t matter: (|1/(r-2)| + |1/(s-2)|)^2 = (-3/2)^2 = 9/4 So, the final answer is 9/4. #### 9/4</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 326 行 · raw_text</p><div class="original" data-attempt="base-06" lang="en">First, let's solve the quadratic equation x^2-7x+8=0 to find the roots r and s.
+
+Using the quadratic formula x = (-b ± √(b^2-4ac))/2a, we get:
+x = (7 ± √(49-32))/2
+x = (7 ± √17)/2
+
+So, r = (7 + √17)/2 and s = (7 - √17)/2.
+
+Now, we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2.
+
+Let's simplify r-2 and s-2:
+r-2 = (7 + √17)/2 - 2 = (7 + √17 - 4)/2 = (3 + √17)/2
+s-2 = (7 - √17)/2 - 2 = (7 - √17 - 4)/2 = (3 - √17)/2
+
+Now, let's find the absolute values:
+|1/(r-2)| = |(2/(3 + √17))| = 2/|3 + √17|
+|1/(s-2)| = |(2/(3 - √17))| = 2/|3 - √17|
+
+Since 3 + √17 and 3 - √17 are both positive, we can remove the absolute values:
+|1/(r-2)| = 2/(3 + √17)
+|1/(s-2)| = 2/(3 - √17)
+
+Now, let's add these two values:
+|1/(r-2)| + |1/(s-2)| = 2/(3 + √17) + 2/(3 - √17)
+
+To simplify this expression, we can find a common denominator:
+2/(3 + √17) + 2/(3 - √17) = (2(3 - √17) + 2(3 + √17))/((3 + √17)(3 - √17))
+= (6 - 2√17 + 6 + 2√17)/(9 - 17)
+= 12/(-8)
+= -3/2
+
+Since we're squaring this value, the negative sign doesn't matter:
+(|1/(r-2)| + |1/(s-2)|)^2 = (-3/2)^2 = 9/4
+
+So, the final answer is 9/4.
+
+#### 9/4&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-07"><summary><b>第 07 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 4/9　·　终止 eos　·　采样种子 1405346350　·　236 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: n that r+s=7 and rs=8. We can use the quadratic formula to find r and s: r = (7 + sqrt(7^2-4(1)(8)))/2 = (7 + sqrt(9))/2 = 7/2 s = (7 - sqrt(9))/2 = 5/2 Now w … End: (s-2)| = |1/(5/2-2)| = |1/3| = 1/3 Therefore, (|1/(r-2)|+|1/(s-2)|)^2 = (1/3+1/3)^2 = (2/3)^2 = 4/9 #### &lt;answer&gt;4/9&lt;/answer&gt;</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 327 行 · raw_text</p><div class="original" data-attempt="base-07" lang="en">We can factor the quadratic equation as (x-r)(x-s)=0, so the roots are r and s.
+We are given that r+s=7 and rs=8.
+We can use the quadratic formula to find r and s:
+r = (7 + sqrt(7^2-4(1)(8)))/2 = (7 + sqrt(9))/2 = 7/2
+s = (7 - sqrt(9))/2 = 5/2
+Now we can find |1/(r-2)| and |1/(s-2)|:
+|1/(r-2)| = |1/(7/2-2)| = |1/3| = 1/3
+|1/(s-2)| = |1/(5/2-2)| = |1/3| = 1/3
+Therefore, (|1/(r-2)|+|1/(s-2)|)^2 = (1/3+1/3)^2 = (2/3)^2 = 4/9
+#### &lt;answer&gt;4/9&lt;/answer&gt;&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-08"><summary><b>第 08 次</b>　未评分　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 unscored　·　提取值 无　·　终止 repetition_guard　·　采样种子 395367869　·　1120 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: +|1/(s-2)|. Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0. However, 1/0 is undefined, so we need to find the value of |1/(r … End: 2 + 1/0. However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|. Since r=4 and s=2, we have |1/(r-2)|</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 328 行 · raw_text</p><div class="original" data-attempt="base-08" lang="en">First, we find the roots of the quadratic equation x^2-7x+8=0.
+We can factor this equation as (x-4)(x-2)=0, so the roots are r=4 and s=2.
+Now, we can calculate |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|+|1/(s-2)| = |1/(4-2)|+|1/(2-2)| = 1/2 + 1/0.
+However, 1/0 is undefined, so we need to find the value of |1/(r-2)|+|1/(s-2)|.
+Since r=4 and s=2, we have |1/(r-2)|</div></div></details><details class="entry" id="base-09"><summary><b>第 09 次</b>　原评分命中　·　<span class="tag">命中答案，推导有误</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 2170330291　·　829 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Uses constant −1/4 in both rationalized reciprocals where the correct constant is −3/4. Their errors cancel after the absolute values are taken, producing √17/2 then 17/4.</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 329 行 · raw_text</p><div class="original" data-attempt="base-09" lang="en">To solve this problem, we need to find the values of r and s, which are the roots of the quadratic equation x^2-7x+8=0.
+
+We can use the quadratic formula to find the roots:
+x = (-b ± √(b^2-4ac)) / 2a
+
+In this case, a = 1, b = -7, and c = 8.
+
+Plugging in these values, we get:
+x = (7 ± √(49-32)) / 2
+x = (7 ± √17) / 2
+
+So the roots are r = (7 + √17) / 2 and s = (7 - √17) / 2.
+
+Now we need to find (|1/(r-2)|+|1/(s-2)|)^2.
+
+First, let's simplify r-2:
+r-2 = (7 + √17) / 2 - 2
+r-2 = (7 + √17 - 4) / 2
+r-2 = (3 + √17) / 2
+
+Similarly, let's simplify s-2:
+s-2 = (7 - √17) / 2 - 2
+s-2 = (7 - √17 - 4) / 2
+s-2 = (3 - √17) / 2
+
+Now we can find 1/(r-2) and 1/(s-2):
+1/(r-2) = 2 / (3 + √17)
+1/(s-2) = 2 / (3 - √17)
+
+To simplify these expressions, we can rationalize the denominators:
+1/(r-2) = 2 / (3 + √17) * (3 - √17) / (3 - √17)
+1/(r-2) = 2 * (3 - √17) / (9 - 17)
+1/(r-2) = 2 * (3 - √17) / (-8)
+1/(r-2) = -1/4 + √17/4
+
+Similarly,
+1/(s-2) = 2 / (3 - √17) * (3 + √17) / (3 + √17)
+1/(s-2) = 2 * (3 + √17) / (9 - 17)
+1/(s-2) = 2 * (3 + √17) / (-8)
+1/(s-2) = -1/4 - √17/4
+
+Now we can find |1/(r-2)| and |1/(s-2)|:
+|1/(r-2)| = |-1/4 + √17/4| = √17/4 - 1/4
+|1/(s-2)| = |-1/4 - √17/4| = √17/4 + 1/4
+
+Now we can find (|1/(r-2)|+|1/(s-2)|)^2:
+(|1/(r-2)|+|1/(s-2)|)^2 = (√17/4 - 1/4 + √17/4 + 1/4)^2
+(|1/(r-2)|+|1/(s-2)|)^2 = (√17/2)^2
+(|1/(r-2)|+|1/(s-2)|)^2 = 17/4
+
+So the final answer is 17/4.
+
+#### 17/4&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-10"><summary><b>第 10 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 4149298432　·　578 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: enominator by the conjugate of the denominator. For 2/(3+√17), we multiply by (3-√17)/(3-√17) to get (6-2√17)/(9-17) = (6-2√17)/(-8) = (-3+√17)/4. Similarly,  … End: . Finally, we need to find (|1/(r-2)|+|1/(s-2)|)^2 = (3/2)^2 = 9/4. Therefore, the answer is #### 9/4. Final Answer: #### 9/4</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 330 行 · raw_text</p><div class="original" data-attempt="base-10" lang="en">First, let's find the roots of the quadratic equation x^2-7x+8=0.
+We can use the quadratic formula: x = (-b ± √(b^2-4ac))/(2a)
+Here, a=1, b=-7, and c=8.
+So, x = (7 ± √(49-32))/2 = (7 ± √17)/2.
+Let's call the roots r and s, so r = (7+√17)/2 and s = (7-√17)/2.
+Now, we need to find |1/(r-2)|+|1/(s-2)|.
+We can rewrite r-2 as ((7+√17)/2)-2 = (3+√17)/2.
+Similarly, s-2 = (3-√17)/2.
+So, 1/(r-2) = 2/(3+√17) and 1/(s-2) = 2/(3-√17).
+To simplify these fractions, we can multiply the numerator and denominator by the conjugate of the denominator.
+For 2/(3+√17), we multiply by (3-√17)/(3-√17) to get (6-2√17)/(9-17) = (6-2√17)/(-8) = (-3+√17)/4.
+Similarly, for 2/(3-√17), we multiply by (3+√17)/(3+√17) to get (6+2√17)/(9-17) = (6+2√17)/(-8) = (-3-√17)/4.
+Now, we can find the absolute values of these fractions.
+|1/(r-2)| = |(-3+√17)/4| = (3-√17)/4 (since √17 &gt; 3).
+|1/(s-2)| = |(-3-√17)/4| = (3+√17)/4 (since √17 &gt; 3).
+So, |1/(r-2)|+|1/(s-2)| = (3-√17)/4 + (3+√17)/4 = 6/4 = 3/2.
+Finally, we need to find (|1/(r-2)|+|1/(s-2)|)^2 = (3/2)^2 = 9/4.
+Therefore, the answer is #### 9/4.
+
+Final Answer: #### 9/4&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-11"><summary><b>第 11 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 1801558849　·　428 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: 2s+4)^2 + 1 + 2(rs-2r-2s+4))/((r-2)^2(r-s)^2) = ((rs-2r-2s+4)^2 + 3(rs-2r-2s+4))/((r-2)^2(r-s)^2) = (rs-2r-2s+4)((rs-2r-2s+4)+3)/((r-2)^2(r-s)^2) = (rs-2r-2s+ … End: n is not fully resolved. However, I have provided the most detailed solution I could generate based on the given information.</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 331 行 · raw_text</p><div class="original" data-attempt="base-11" lang="en">We have (1/(r-2))^2 + (1/(s-2))^2 + 2/(r-2)(s-2)
+= (1/(r-2)^2 + 1/(s-2)^2) + 2/(rs-2r-2s+4)
+= ((rs-2r-2s+4)^2 + 1)/((r-2)^2(r-s)^2) + 2/(rs-2r-2s+4)
+= ((rs-2r-2s+4)^2 + 1 + 2(rs-2r-2s+4))/((r-2)^2(r-s)^2)
+= ((rs-2r-2s+4)^2 + 3(rs-2r-2s+4))/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)((rs-2r-2s+4)+3)/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)(rs-2r-2s+7)/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)(rs-2r-2s+7)/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)(rs-2r-2s+7)/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)(rs-2r-2s+7)/((r-2)^2(r-s)^2)
+= (rs-2r-2s+4)(rs-2r-2s+7)/((r-2)^2(r-s)^2)
+
+Note that the problem statement is incomplete and the solution is not fully resolved. However, I have provided the most detailed solution I could generate based on the given information.&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-12"><summary><b>第 12 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 2262174602　·　748 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: ssion, we need to rationalize the denominators: 2 / (5 + sqrt(17)) * (5 - sqrt(17)) / (5 - sqrt(17)) = (10 - 2sqrt(17)) / (25 - 17) = (10 - 2sqrt(17)) / 8 = ( … End: rt(17)) / 2 Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is (9 - sqrt(17)) / 2. #### &lt;answer&gt; (9 - sqrt(17)) / 2 &lt;/answer&gt;</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 332 行 · raw_text</p><div class="original" data-attempt="base-12" lang="en">First, we find the roots of the quadratic equation x^2-7x+8=0. Using the quadratic formula, we get:
+x = (-b ± sqrt(b^2 - 4ac)) / (2a)
+x = (7 ± sqrt(49 - 32)) / 2
+x = (7 ± sqrt(17)) / 2
+So, the roots are r = (7 + sqrt(17)) / 2 and s = (7 - sqrt(17)) / 2.
+
+Now, we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2. Let's start by finding the values of r-2 and s-2:
+r - 2 = (7 + sqrt(17)) / 2 - 2 = (5 + sqrt(17)) / 2
+s - 2 = (7 - sqrt(17)) / 2 - 2 = (3 - sqrt(17)) / 2
+
+Next, we need to find the absolute values of 1/(r-2) and 1/(s-2):
+|1/(r-2)| = |(2) / (5 + sqrt(17))| = 2 / (5 + sqrt(17))
+|1/(s-2)| = |(2) / (3 - sqrt(17))| = 2 / (3 - sqrt(17))
+
+Now, we can add these two absolute values together:
+|1/(r-2)| + |1/(s-2)| = 2 / (5 + sqrt(17)) + 2 / (3 - sqrt(17))
+
+To simplify this expression, we need to rationalize the denominators:
+2 / (5 + sqrt(17)) * (5 - sqrt(17)) / (5 - sqrt(17)) = (10 - 2sqrt(17)) / (25 - 17) = (10 - 2sqrt(17)) / 8 = (5 - sqrt(17)) / 4
+2 / (3 - sqrt(17)) * (3 + sqrt(17)) / (3 + sqrt(17)) = (6 + 2sqrt(17)) / (9 - 17) = (6 + 2sqrt(17)) / (-8) = (-3 - sqrt(17)) / 4
+
+Now, we can add these two rationalized values together:
+(5 - sqrt(17)) / 4 + (-3 - sqrt(17)) / 4 = (5 - 3 - sqrt(17) - sqrt(17)) / 4 = (2 - 2sqrt(17)) / 4 = (1 - sqrt(17)) / 2
+
+Finally, we need to square this value:
+((1 - sqrt(17)) / 2)^2 = (1 - 2sqrt(17) + 17) / 4 = (18 - 2sqrt(17)) / 4 = (9 - sqrt(17)) / 2
+
+Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is (9 - sqrt(17)) / 2.
+
+#### &lt;answer&gt; (9 - sqrt(17)) / 2 &lt;/answer&gt;&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-13"><summary><b>第 13 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 1367165166　·　871 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 333 行 · raw_text</p><div class="original" data-attempt="base-13" lang="en">We have the quadratic equation x^2-7x+8=0.
+Using the quadratic formula, we can find the roots r and s:
+x = (-b ± sqrt(b^2-4ac)) / 2a
+x = (7 ± sqrt(49-32)) / 2
+x = (7 ± sqrt(17)) / 2
+So, r = (7 + sqrt(17)) / 2 and s = (7 - sqrt(17)) / 2.
+Now, we need to find (|1/(r-2)|+|1/(s-2)|)^2.
+First, let's find r-2 and s-2:
+r-2 = (7 + sqrt(17)) / 2 - 2 = (7 + sqrt(17) - 4) / 2 = (3 + sqrt(17)) / 2
+s-2 = (7 - sqrt(17)) / 2 - 2 = (7 - sqrt(17) - 4) / 2 = (3 - sqrt(17)) / 2
+Now, let's find the absolute values:
+|1/(r-2)| = |(1) / ((3 + sqrt(17)) / 2)| = |2 / (3 + sqrt(17))|
+|1/(s-2)| = |(1) / ((3 - sqrt(17)) / 2)| = |2 / (3 - sqrt(17))|
+Now, let's find the sum of the absolute values:
+|1/(r-2)| + |1/(s-2)| = |2 / (3 + sqrt(17))| + |2 / (3 - sqrt(17))|
+Since the denominator (3 + sqrt(17)) is positive, we can remove the absolute value:
+|2 / (3 + sqrt(17))| = 2 / (3 + sqrt(17))
+Similarly, since the denominator (3 - sqrt(17)) is negative, we can remove the absolute value:
+|2 / (3 - sqrt(17))| = -2 / (3 - sqrt(17))
+Now, let's find the sum:
+|1/(r-2)| + |1/(s-2)| = 2 / (3 + sqrt(17)) - 2 / (3 - sqrt(17))
+To simplify, we can multiply the numerator and denominator of each fraction by the conjugate of the denominator:
+2 / (3 + sqrt(17)) = 2(3 - sqrt(17)) / ((3 + sqrt(17))(3 - sqrt(17))) = 2(3 - sqrt(17)) / (9 - 17) = 2(3 - sqrt(17)) / (-8) = -(3 - sqrt(17)) / 4
+-2 / (3 - sqrt(17)) = -2(3 + sqrt(17)) / ((3 - sqrt(17))(3 + sqrt(17))) = -2(3 + sqrt(17)) / (9 - 17) = -2(3 + sqrt(17)) / (-8) = (3 + sqrt(17)) / 4
+Now, let's find the sum:
+|1/(r-2)| + |1/(s-2)| = -(3 - sqrt(17)) / 4 + (3 + sqrt(17)) / 4 = (3 + sqrt(17) - 3 + sqrt(17)) / 4 = (2sqrt(17)) / 4 = sqrt(17) / 2
+Finally, we need to square the sum:
+(|1/(r-2)|+|1/(s-2)|)^2 = (sqrt(17) / 2)^2 = 17 / 4
+The answer is: #### 4.25&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-14"><summary><b>第 14 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 3　·　终止 eos　·　采样种子 1463054407　·　340 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: ression. We have: r + s = 7 rs = 8 Now, let&#x27;s substitute these values into the expression: (|1/(r-2)|+|1/(s-2)|)^2 = (1/(r-2) + 1/(s-2))^2 = ((s-2) + (r-2))/( … End: (rs) - 2(r+s) + 4)^2 = (7 - 4)/((8) - 2(7) + 4)^2 = 3/(-1)^2 = 3 Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is 3. #### 3</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 334 行 · raw_text</p><div class="original" data-attempt="base-14" lang="en">First, we need to find the roots of the quadratic equation x^2-7x+8=0.
+We can use the quadratic formula: x = (-b ± sqrt(b^2-4ac))/(2a)
+In this case, a = 1, b = -7, and c = 8.
+So, the roots are:
+x = (7 ± sqrt(49-32))/2
+x = (7 ± sqrt(17))/2
+Let's call the roots r and s.
+Now, we need to find the value of (|1/(r-2)|+|1/(s-2)|)^2.
+We can use the fact that r and s are roots of the quadratic equation to simplify the expression.
+We have:
+r + s = 7
+rs = 8
+Now, let's substitute these values into the expression:
+(|1/(r-2)|+|1/(s-2)|)^2 = (1/(r-2) + 1/(s-2))^2
+= ((s-2) + (r-2))/((r-2)(s-2))^2
+= (r + s - 4)/((rs) - 2(r+s) + 4)^2
+= (7 - 4)/((8) - 2(7) + 4)^2
+= 3/(-1)^2
+= 3
+Therefore, the value of (|1/(r-2)|+|1/(s-2)|)^2 is 3.
+#### 3&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-15"><summary><b>第 15 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 17/64　·　终止 eos　·　采样种子 3821630783　·　883 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: nd denominator by conjugate (7 - √17): Numerator: (3 + √17)(7 - √17) = 21 - 3√17 + 7√17 - 17 = 4 + 4√17 Denominator: 2[(7)^2 - (√17)^2] = 2[49 - 17] = 2×32 =  … End: 16 + (√17 - 1)/16 = (1 + √17 + √17 - 1)/16 = (2√17)/16 = √17/8 Now square the sum: (√17/8)^2 = 17/64 Final answer: #### 17/64</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 335 行 · raw_text</p><div class="original" data-attempt="base-15" lang="en">We begin by finding the roots of the quadratic equation x^2 - 7x + 8 = 0.
+
+Using the quadratic formula:
+x = [7 ± √(49 - 32)] / 2 = [7 ± √17] / 2
+
+So the roots are:
+r = (7 + √17) / 2
+s = (7 - √17) / 2
+
+Now compute the absolute values:
+|1/(r - 2)| = |(7 + √17 - 4) / (2(7 + √17))| = |(3 + √17) / (2(7 + √17))|
+|1/(s - 2)| = |(7 - √17 - 4) / (2(7 - √17))| = |(3 - √17) / (2(7 - √17))|
+
+Note that 7 - √17 &lt; 0, so the denominator is negative, but the numerator (3 - √17) is also negative since √17 ≈ 4.123 &gt; 3. Thus, the fraction is positive.
+
+Similarly, 7 + √17 &gt; 0, so denominator is positive, numerator is positive — so the first term is positive.
+
+Now compute:
+|1/(r - 2)| + |1/(s - 2)| = [3 + √17] / [2(7 + √17)] + [√17 - 3] / [2(√17 - 7)]
+
+Note that √17 - 7 = -(7 - √17), so:
+= [3 + √17] / [2(7 + √17)] - [√17 - 3] / [2(7 - √17)]
+
+Factor numerator and denominator:
+Let’s simplify each term:
+
+First term:
+(3 + √17) / (2(7 + √17)) = (3 + √17) / (2(7 + √17))
+
+Multiply numerator and denominator by conjugate (7 - √17):
+Numerator: (3 + √17)(7 - √17) = 21 - 3√17 + 7√17 - 17 = 4 + 4√17
+Denominator: 2[(7)^2 - (√17)^2] = 2[49 - 17] = 2×32 = 64
+So first term = (4 + 4√17)/64 = (1 + √17)/16
+
+Second term:
+(√17 - 3) / (2(7 - √17)) = (√17 - 3) / (2(7 - √17))
+
+Multiply numerator and denominator by conjugate (7 + √17):
+Numerator: (√17 - 3)(7 + √17) = 7√17 + 17 - 21 - 3√17 = 4√17 - 4
+Denominator: 2[(7)^2 - (√17)^2] = 2×32 = 64
+So second term = (4√17 - 4)/64 = (√17 - 1)/16
+
+Therefore:
+|1/(r - 2)| + |1/(s - 2)| = (1 + √17)/16 + (√17 - 1)/16 = (1 + √17 + √17 - 1)/16 = (2√17)/16 = √17/8
+
+Now square the sum:
+(√17/8)^2 = 17/64
+
+Final answer: #### 17/64&lt;|endoftext|&gt;</div></div></details><details class="entry" id="base-16"><summary><b>第 16 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 1/2　·　终止 eos　·　采样种子 2584811763　·　76 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: of x^2-7x+8=0 are r=2 and s=4. (1/(r-2)+1/(s-2))^2 = (1/0+1/2)^2 = (-∞+1/2)^2 = (-∞)^2 = 1/2 #### 1/2 … End: The roots of x^2-7x+8=0 are r=2 and s=4. (1/(r-2)+1/(s-2))^2 = (1/0+1/2)^2 = (-∞+1/2)^2 = (-∞)^2 = 1/2 #### 1/2</div><h3>原始回答</h3><p class="meta">familiar/base/samples.jsonl · 第 336 行 · raw_text</p><div class="original" data-attempt="base-16" lang="en">The roots of x^2-7x+8=0 are r=2 and s=4.
+
+(1/(r-2)+1/(s-2))^2 = (1/0+1/2)^2 = (-∞+1/2)^2 = (-∞)^2 = 1/2
+
+#### 1/2&lt;|endoftext|&gt;</div></div></details></section><section id="rl"><h2>RL</h2><p class="muted fixed">原评分命中 5/16 · 按推导确认解出 5/16</p><details class="entry" id="rl-01"><summary><b>第 01 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 1123179414　·　900 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: e expressions, we rationalize the denominators: \[ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3 + \sqrt{17}) … End:  - 6\sqrt{17}}{4} = \frac{13 - 3\sqrt{17}}{2} \] Thus, the final numerical answer is: #### \boxed{\dfrac{13 - 3\sqrt{17}}{2}}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 321 行 · raw_text</p><div class="original" data-attempt="rl-01" lang="en">To solve the problem, we first need to find the roots of the quadratic equation x^2 - 7x + 8 = 0.
+
+Using the quadratic formula, the roots r and s are given by:
+\[ r, s = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2} \]
+
+Now, we need to compute \( \left| \frac{1}{r-2} \right| + \left| \frac{1}{s-2} \right| \).
+
+First, let's find r - 2 and s - 2:
+\[ r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2} \]
+\[ s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2} \]
+
+Next, we compute the absolute values:
+\[ \left| \frac{1}{r-2} \right| = \left| \frac{1}{\frac{3 + \sqrt{17}}{2}} \right| = \frac{2}{3 + \sqrt{17}} \]
+\[ \left| \frac{1}{s-2} \right| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \frac{2}{3 - \sqrt{17}} \]
+
+To simplify these expressions, we rationalize the denominators:
+\[ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{\sqrt{17} - 3}{4} \]
+\[ \frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{(3 - \sqrt{17})(3 + \sqrt{17})} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{\sqrt{17} - 3}{4} \]
+
+Adding these two absolute values:
+\[ \left| \frac{1}{r-2} \right| + \left| \frac{1}{s-2} \right| = \frac{\sqrt{17} - 3}{4} + \frac{\sqrt{17} - 3}{4} = \frac{2(\sqrt{17} - 3)}{4} = \frac{\sqrt{17} - 3}{2} \]
+
+Now, we square this result:
+\[ \left( \frac{\sqrt{17} - 3}{2} \right)^2 = \frac{(\sqrt{17} - 3)^2}{4} = \frac{17 - 6\sqrt{17} + 9}{4} = \frac{26 - 6\sqrt{17}}{4} = \frac{13 - 3\sqrt{17}}{2} \]
+
+Thus, the final numerical answer is:
+
+#### \boxed{\dfrac{13 - 3\sqrt{17}}{2}}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-02"><summary><b>第 02 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 840564194　·　776 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: sqrt(17)) / 2 are both positive (sqrt(17) &gt; 0), the absolute values are just the values themselves. |1/(r-2)| = 2 / (3 + sqrt(17)) |1/(s-2)| = 2 / (3 - sqrt(1 … End: qrt(17)) / 4 = (-6) / 4 = -3/2 Now we need to square this result: (|1/(r-2)| + |1/(s-2)|)^2 = (-3/2)^2 = 9/4 #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 322 行 · raw_text</p><div class="original" data-attempt="rl-02" lang="en">To solve the problem, we first need to find the roots of the quadratic equation x^2 - 7x + 8 = 0.
+
+The quadratic formula gives the roots as:
+x = [-b ± sqrt(b^2 - 4ac)] / (2a)
+
+Here, a = 1, b = -7, and c = 8. Plugging these values into the formula:
+
+x = [7 ± sqrt((-7)^2 - 4(1)(8))] / (2(1))
+x = [7 ± sqrt(49 - 32)] / 2
+x = [7 ± sqrt(17)] / 2
+
+So the roots are r = (7 + sqrt(17)) / 2 and s = (7 - sqrt(17)) / 2.
+
+Now we need to calculate |1/(r-2)| + |1/(s-2)|.
+
+First, let's find r - 2 and s - 2:
+
+r - 2 = (7 + sqrt(17)) / 2 - 2 = (7 + sqrt(17) - 4) / 2 = (3 + sqrt(17)) / 2
+s - 2 = (7 - sqrt(17)) / 2 - 2 = (7 - sqrt(17) - 4) / 2 = (3 - sqrt(17)) / 2
+
+Now we need to find |1/(r-2)| and |1/(s-2)|. Since (3 + sqrt(17)) / 2 and (3 - sqrt(17)) / 2 are both positive (sqrt(17) &gt; 0), the absolute values are just the values themselves.
+
+|1/(r-2)| = 2 / (3 + sqrt(17))
+|1/(s-2)| = 2 / (3 - sqrt(17))
+
+To add these two fractions, we need a common denominator. We can multiply the numerator and denominator of the first fraction by (3 - sqrt(17)) and the numerator and denominator of the second fraction by (3 + sqrt(17)):
+
+|1/(r-2)| = 2(3 - sqrt(17)) / ((3 + sqrt(17))(3 - sqrt(17)))
+|1/(s-2)| = 2(3 + sqrt(17)) / ((3 - sqrt(17))(3 + sqrt(17)))
+
+The denominator of each fraction is (3 + sqrt(17))(3 - sqrt(17)) = 9 - 17 = -8.
+
+So we have:
+
+|1/(r-2)| = 2(3 - sqrt(17)) / -8 = -(3 - sqrt(17)) / 4
+|1/(s-2)| = 2(3 + sqrt(17)) / -8 = -(3 + sqrt(17)) / 4
+
+Adding these two fractions:
+
+|1/(r-2)| + |1/(s-2)| = -(3 - sqrt(17)) / 4 - (3 + sqrt(17)) / 4
+= (-3 + sqrt(17) - 3 - sqrt(17)) / 4
+= (-6) / 4
+= -3/2
+
+Now we need to square this result:
+
+(|1/(r-2)| + |1/(s-2)|)^2 = (-3/2)^2 = 9/4
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-03"><summary><b>第 03 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 3333126849　·　975 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: o simplify these, rationalize the denominators: \[ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3 + \sqrt{17}) … End: ow, square the result: \[ \left( \frac{3}{2} \right)^2 = \frac{9}{4} \] Thus, the final numerical answer is: #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 323 行 · raw_text</p><div class="original" data-attempt="rl-03" lang="en">To solve the problem, we first need to find the roots \( r \) and \( s \) of the quadratic equation \( x^2 - 7x + 8 = 0 \).
+
+Using the quadratic formula \( x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \), where \( a = 1 \), \( b = -7 \), and \( c = 8 \):
+
+\[
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+\]
+
+Thus, the roots are:
+
+\[
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+\]
+
+Next, we need to compute \( |1/(r - 2)| + |1/(s - 2)| \) and then square the result.
+
+First, compute \( r - 2 \) and \( s - 2 \):
+
+\[
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+\]
+
+\[
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+\]
+
+Now, compute the absolute values:
+
+\[
+|1/(r - 2)| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}
+\]
+
+\[
+|1/(s - 2)| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}
+\]
+
+To simplify these, rationalize the denominators:
+
+\[
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = -\frac{3 - \sqrt{17}}{4}
+\]
+
+\[
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{(3 - \sqrt{17})(3 + \sqrt{17})} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = -\frac{3 + \sqrt{17}}{4}
+\]
+
+Now, sum the absolute values:
+
+\[
+|1/(r - 2)| + |1/(s - 2)| = -\frac{3 - \sqrt{17}}{4} - \frac{3 + \sqrt{17}}{4} = \frac{-(3 - \sqrt{17}) - (3 + \sqrt{17})}{4} = \frac{-3 + \sqrt{17} - 3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}
+\]
+
+Since the sum is negative, we take the absolute value:
+
+\[
+|1/(r - 2)| + |1/(s - 2)| = \left| -\frac{3}{2} \right| = \frac{3}{2}
+\]
+
+Now, square the result:
+
+\[
+\left( \frac{3}{2} \right)^2 = \frac{9}{4}
+\]
+
+Thus, the final numerical answer is:
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-04"><summary><b>第 04 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 545750532　·　893 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: 3 + \sqrt{17}} $$ Rationalizing the denominator: $$ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \fra … End: alue of $\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2$ is $\frac{9}{4}$. #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 324 行 · raw_text</p><div class="original" data-attempt="rl-04" lang="en">To solve the problem, we first find the roots $r$ and $s$ of the quadratic equation $x^2 - 7x + 8 = 0$. 
+
+Using the quadratic formula:
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+where $a = 1$, $b = -7$, and $c = 8$, we get:
+$$
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+$$
+Thus, the roots are:
+$$
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+$$
+
+Next, we compute $|1/(r - 2)| + |1/(s - 2)|$.
+
+First, calculate $r - 2$:
+$$
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+$$
+Since $3 + \sqrt{17} &gt; 0$, we have:
+$$
+\left| \frac{1}{r - 2} \right| = \frac{1}{\frac{3 + \sqrt{17}}{2}} = \frac{2}{3 + \sqrt{17}}
+$$
+Rationalizing the denominator:
+$$
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{-3 + \sqrt{17}}{4}
+$$
+
+Now, calculate $s - 2$:
+$$
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+$$
+Since $3 - \sqrt{17} &lt; 0$, we have:
+$$
+\left| \frac{1}{s - 2} \right| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \frac{2}{3 - \sqrt{17}}
+$$
+Rationalizing the denominator:
+$$
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{-3 - \sqrt{17}}{4}
+$$
+
+Adding these two absolute values:
+$$
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{-3 + \sqrt{17}}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}
+$$
+
+Now, square this result:
+$$
+\left( -\frac{3}{2} \right)^2 = \frac{9}{4}
+$$
+
+Thus, the value of $\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2$ is $\frac{9}{4}$.
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-05"><summary><b>第 05 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 3462307984　·　832 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 325 行 · raw_text</p><div class="original" data-attempt="rl-05" lang="en">To solve the problem, we first need to find the roots of the quadratic equation \(x^2 - 7x + 8 = 0\).
+
+Using the quadratic formula \(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\), where \(a = 1\), \(b = -7\), and \(c = 8\):
+
+\[
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+\]
+
+Thus, the roots are:
+\[
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+\]
+
+Next, we compute \(|1/(r-2)| + |1/(s-2)|\).
+
+First, calculate \(r - 2\):
+\[
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+\]
+Since \(3 + \sqrt{17} &gt; 0\), we have \(|1/(r-2)| = \frac{1}{\frac{3 + \sqrt{17}}{2}} = \frac{2}{3 + \sqrt{17}}\).
+
+Similarly, calculate \(s - 2\):
+\[
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+\]
+Since \(\sqrt{17} &gt; 3\), \(3 - \sqrt{17} &lt; 0\), so \(|1/(s-2)| = \frac{1}{\frac{\sqrt{17} - 3}{2}} = \frac{2}{\sqrt{17} - 3}\).
+
+Now, compute \(\frac{2}{3 + \sqrt{17}}\):
+\[
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{\sqrt{17} - 3}{4}
+\]
+
+Compute \(\frac{2}{\sqrt{17} - 3}\):
+\[
+\frac{2}{\sqrt{17} - 3} \cdot \frac{\sqrt{17} + 3}{\sqrt{17} + 3} = \frac{2(\sqrt{17} + 3)}{17 - 9} = \frac{2(\sqrt{17} + 3)}{8} = \frac{\sqrt{17} + 3}{4}
+\]
+
+Add the two absolute values:
+\[
+\frac{\sqrt{17} - 3}{4} + \frac{\sqrt{17} + 3}{4} = \frac{2\sqrt{17}}{4} = \frac{\sqrt{17}}{2}
+\]
+
+Now, square the result:
+\[
+\left(\frac{\sqrt{17}}{2}\right)^2 = \frac{17}{4}
+\]
+
+#### \boxed{\dfrac{17}{4}}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-06"><summary><b>第 06 次</b>　提取失败　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 extraction_failed　·　提取值 无　·　终止 eos　·　采样种子 2305406375　·　1364 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: 3 + \sqrt{17}} \] Rationalize the denominator: \[ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{1 … End:  \[ = \frac{2937 - 527\sqrt{17}}{1352} \] This fraction is already in simplest form. \boxed{\frac{2937 - 527\sqrt{17}}{1352}}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 326 行 · raw_text</p><div class="original" data-attempt="rl-06" lang="en">To solve the problem, we start by finding the roots of the quadratic equation \(x^2 - 7x + 8 = 0\).
+
+Using the quadratic formula \(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\), where \(a = 1\), \(b = -7\), and \(c = 8\):
+
+\[
+x = \frac{7 \pm \sqrt{(-7)^2 - 4 \cdot 1 \cdot 8}}{2 \cdot 1} = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+\]
+
+Thus, the roots \(r\) and \(s\) are:
+\[
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+\]
+
+Next, we need to compute \(|1/(r-2)| + |1/(s-2)|\).
+
+First, compute \(r - 2\):
+\[
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+\]
+
+Since \(\sqrt{17} \approx 4.123\), \(3 + \sqrt{17} \approx 7.123 &gt; 0\), so \(r - 2 &gt; 0\). Thus:
+\[
+|1/(r-2)| = \frac{1}{r-2} = \frac{2}{3 + \sqrt{17}}
+\]
+
+Rationalize the denominator:
+\[
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{-(3 - \sqrt{17})}{4} = \frac{\sqrt{17} - 3}{4}
+\]
+
+Similarly, compute \(s - 2\):
+\[
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+\]
+
+Since \(\sqrt{17} \approx 4.123\), \(3 - \sqrt{17} \approx -1.123 &lt; 0\), so \(s - 2 &lt; 0\). Thus:
+\[
+|1/(s-2)| = \frac{1}{|s-2|} = \frac{1}{2 - \sqrt{17}}
+\]
+
+Rationalize the denominator:
+\[
+\frac{1}{2 - \sqrt{17}} \cdot \frac{2 + \sqrt{17}}{2 + \sqrt{17}} = \frac{2 + \sqrt{17}}{(2)^2 - (\sqrt{17})^2} = \frac{2 + \sqrt{17}}{4 - 17} = \frac{2 + \sqrt{17}}{-13} = \frac{-(2 + \sqrt{17})}{13} = \frac{-2 - \sqrt{17}}{13}
+\]
+
+Thus:
+\[
+|1/(r-2)| + |1/(s-2)| = \frac{\sqrt{17} - 3}{4} + \frac{-2 - \sqrt{17}}{13}
+\]
+
+Find a common denominator (52):
+\[
+= \frac{13(\sqrt{17} - 3) - 4(-2 - \sqrt{17})}{52} = \frac{13\sqrt{17} - 39 + 8 + 4\sqrt{17}}{52} = \frac{17\sqrt{17} - 31}{52}
+\]
+
+Now compute \(\left( |1/(r-2)| + |1/(s-2)| \right)^2\):
+\[
+\left( \frac{17\sqrt{17} - 31}{52} \right)^2 = \frac{(17\sqrt{17} - 31)^2}{2704}
+\]
+
+Expand the numerator:
+\[
+(17\sqrt{17} - 31)^2 = (17\sqrt{17})^2 - 2 \cdot 17\sqrt{17} \cdot 31 + 31^2 = 289 \cdot 17 - 1054\sqrt{17} + 961 = 4913 - 1054\sqrt{17} + 961 = 5874 - 1054\sqrt{17}
+\]
+
+Thus:
+\[
+\left( |1/(r-2)| + |1/(s-2)| \right)^2 = \frac{5874 - 1054\sqrt{17}}{2704}
+\]
+
+Simplify the fraction by dividing numerator and denominator by 2:
+\[
+= \frac{2937 - 527\sqrt{17}}{1352}
+\]
+
+This fraction is already in simplest form.
+
+\boxed{\frac{2937 - 527\sqrt{17}}{1352}}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-07"><summary><b>第 07 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 1405346350　·　757 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working:  and $s = \frac{7 - \sqrt{17}}{2}$. Now we need to find the value of $\left(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2$. First, compute  … End: left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2 = \left(-\frac{3}{2}\right)^2 = \frac{9}{4}$ #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 327 行 · raw_text</p><div class="original" data-attempt="rl-07" lang="en">To solve the problem, we first need to find the roots of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+Using the quadratic formula $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, where $a = 1$, $b = -7$, and $c = 8$:
+
+$$x = \frac{7 \pm \sqrt{(-7)^2 - 4(1)(8)}}{2(1)} = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}$$
+
+So the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+Now we need to find the value of $\left(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2$.
+
+First, compute $r - 2$ and $s - 2$:
+$r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{3 + \sqrt{17}}{2}$
+$s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{3 - \sqrt{17}}{2}$
+
+Now compute $\left|\frac{1}{r-2}\right|$ and $\left|\frac{1}{s-2}\right|$:
+$\left|\frac{1}{r-2}\right| = \left|\frac{2}{3 + \sqrt{17}}\right| = \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{-3 + \sqrt{17}}{4}$
+
+Similarly,
+$\left|\frac{1}{s-2}\right| = \left|\frac{2}{3 - \sqrt{17}}\right| = \frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{-3 - \sqrt{17}}{4}$
+
+Now add these two values:
+$\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right| = \frac{-3 + \sqrt{17}}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}$
+
+Now square this result:
+$\left(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2 = \left(-\frac{3}{2}\right)^2 = \frac{9}{4}$
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-08"><summary><b>第 08 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 395367869　·　1115 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: e expressions, we rationalize the denominators: For $\frac{2}{3 + \sqrt{17}}$: $$ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2( … End: alue of $\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2$ is $\frac{9}{4}$. #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 328 行 · raw_text</p><div class="original" data-attempt="rl-08" lang="en">To solve the problem, we start by finding the roots of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+Using the quadratic formula:
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+For the equation $x^2 - 7x + 8 = 0$, we have $a = 1$, $b = -7$, and $c = 8$. Plugging in these values:
+$$
+x = \frac{7 \pm \sqrt{(-7)^2 - 4(1)(8)}}{2(1)} = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+$$
+Thus, the roots are:
+$$
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+$$
+
+Next, we need to compute:
+$$
+\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2
+$$
+
+First, simplify $r - 2$ and $s - 2$:
+$$
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+$$
+$$
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+$$
+
+Now, compute the absolute values:
+$$
+\left| \frac{1}{r - 2} \right| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}
+$$
+$$
+\left| \frac{1}{s - 2} \right| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}
+$$
+
+To simplify these expressions, we rationalize the denominators:
+
+For $\frac{2}{3 + \sqrt{17}}$:
+$$
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{-(3 - \sqrt{17})}{4} = \frac{\sqrt{17} - 3}{4}
+$$
+
+For $\frac{2}{3 - \sqrt{17}}$:
+$$
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{-(3 + \sqrt{17})}{4} = \frac{-3 - \sqrt{17}}{4}
+$$
+
+Now, add the two absolute values:
+$$
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{\sqrt{17} - 3}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{\sqrt{17} - 3 - 3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}
+$$
+
+Since the sum is negative, we take the absolute value:
+$$
+\left| -\frac{3}{2} \right| = \frac{3}{2}
+$$
+
+Finally, square the result:
+$$
+\left( \frac{3}{2} \right)^2 = \frac{9}{4}
+$$
+
+Thus, the value of $\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2$ is $\frac{9}{4}$.
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-09"><summary><b>第 09 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 2170330291　·　790 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: 3 - \sqrt{17}} $$ Rationalize the denominators: $$ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{ … End: frac{-6}{4} = -\frac{3}{2} $$ Take the square of this sum: $$ \left( -\frac{3}{2} \right)^2 = \frac{9}{4} $$ #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 329 行 · raw_text</p><div class="original" data-attempt="rl-09" lang="en">To solve the problem, we start by finding the roots of the quadratic equation $x^2 - 7x + 8 = 0$. 
+
+The quadratic formula gives the roots as:
+$$
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+$$
+Thus, the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+We need to compute:
+$$
+\left( \left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| \right)^2
+$$
+
+First, compute $r - 2$ and $s - 2$:
+$$
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+$$
+$$
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+$$
+
+Now, compute the absolute values:
+$$
+\left| \frac{1}{r - 2} \right| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}
+$$
+$$
+\left| \frac{1}{s - 2} \right| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}
+$$
+
+Rationalize the denominators:
+$$
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{6 - 2\sqrt{17}}{9 - 17} = \frac{6 - 2\sqrt{17}}{-8} = \frac{-3 + \sqrt{17}}{4}
+$$
+$$
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{6 + 2\sqrt{17}}{-8} = \frac{-3 - \sqrt{17}}{4}
+$$
+
+Now add the absolute values:
+$$
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{-3 + \sqrt{17}}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}
+$$
+
+Take the square of this sum:
+$$
+\left( -\frac{3}{2} \right)^2 = \frac{9}{4}
+$$
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-10"><summary><b>第 10 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 4149298432　·　1008 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 330 行 · raw_text</p><div class="original" data-attempt="rl-10" lang="en">We start by finding the roots of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+Using the quadratic formula:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+where $a = 1$, $b = -7$, and $c = 8$.
+
+The discriminant is:
+$$b^2 - 4ac = (-7)^2 - 4(1)(8) = 49 - 32 = 17$$
+
+So the roots are:
+$$x = \frac{7 \pm \sqrt{17}}{2}$$
+
+Let $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+We need to compute:
+$$\left(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2$$
+
+First, find $r-2$ and $s-2$:
+$$r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}$$
+$$s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}$$
+
+Now, compute $\left|\frac{1}{r-2}\right|$:
+$$\left|\frac{1}{r-2}\right| = \left|\frac{2}{3 + \sqrt{17}}\right|$$
+
+Rationalize the denominator:
+$$\left|\frac{2}{3 + \sqrt{17}}\right| = \left|\frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})}\right| = \left|\frac{2(3 - \sqrt{17})}{9 - 17}\right| = \left|\frac{2(3 - \sqrt{17})}{-8}\right| = \left|\frac{-3 + \sqrt{17}}{4}\right|$$
+
+Since $\sqrt{17} \approx 4.123 &gt; 3$, $-3 + \sqrt{17} &gt; 0$, so:
+$$\left|\frac{-3 + \sqrt{17}}{4}\right| = \frac{\sqrt{17} - 3}{4}$$
+
+Now compute $\left|\frac{1}{s-2}\right|$:
+$$\left|\frac{1}{s-2}\right| = \left|\frac{2}{3 - \sqrt{17}}\right|$$
+
+Rationalize the denominator:
+$$\left|\frac{2}{3 - \sqrt{17}}\right| = \left|\frac{2(3 + \sqrt{17})}{(3 - \sqrt{17})(3 + \sqrt{17})}\right| = \left|\frac{2(3 + \sqrt{17})}{9 - 17}\right| = \left|\frac{2(3 + \sqrt{17})}{-8}\right| = \left|\frac{-3 - \sqrt{17}}{4}\right|$$
+
+Since $-3 - \sqrt{17} &lt; 0$, $|-3 - \sqrt{17}| = 3 + \sqrt{17}$, so:
+$$\left|\frac{-3 - \sqrt{17}}{4}\right| = \frac{3 + \sqrt{17}}{4}$$
+
+Now sum the absolute values:
+$$\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right| = \frac{\sqrt{17} - 3}{4} + \frac{3 + \sqrt{17}}{4} = \frac{2\sqrt{17}}{4} = \frac{\sqrt{17}}{2}$$
+
+Finally, square the result:
+$$\left(\frac{\sqrt{17}}{2}\right)^2 = \frac{17}{4}$$
+
+#### \frac{17}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-11"><summary><b>第 11 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 1801558849　·　1503 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 331 行 · raw_text</p><div class="original" data-attempt="rl-11" lang="en">To solve the problem, we first need to find the roots $r$ and $s$ of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+Using the quadratic formula:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+
+Here, $a = 1$, $b = -7$, and $c = 8$. Plugging in these values:
+$$x = \frac{7 \pm \sqrt{(-7)^2 - 4(1)(8)}}{2(1)}$$
+$$x = \frac{7 \pm \sqrt{49 - 32}}{2}$$
+$$x = \frac{7 \pm \sqrt{17}}{2}$$
+
+So, the roots are:
+$$r = \frac{7 + \sqrt{17}}{2}$$
+$$s = \frac{7 - \sqrt{17}}{2}$$
+
+Next, we need to find the expression $(|1/(r-2)| + |1/(s-2)|)^2$.
+
+First, let's compute $r - 2$:
+$$r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}$$
+
+Similarly, compute $s - 2$:
+$$s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}$$
+
+Now, we need to find $|1/(r-2)|$ and $|1/(s-2)|$:
+$$|1/(r-2)| = \left| \frac{1}{\frac{3 + \sqrt{17}}{2}} \right| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}$$
+$$|1/(s-2)| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}$$
+
+To simplify these expressions, we rationalize the denominators:
+$$\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{3 - \sqrt{17}}{-4} = \frac{\sqrt{17} - 3}{4}$$
+
+Similarly:
+$$\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{3 + \sqrt{17}}{-4} = \frac{\sqrt{17} - 3}{4}$$
+
+Thus, both $|1/(r-2)|$ and $|1/(s-2)|$ are equal to $\frac{\sqrt{17} - 3}{4}$.
+
+Now, we compute the sum:
+$$|1/(r-2)| + |1/(s-2)| = \frac{\sqrt{17} - 3}{4} + \frac{\sqrt{17} - 3}{4} = \frac{2(\sqrt{17} - 3)}{4} = \frac{\sqrt{17} - 3}{2}$$
+
+Finally, we square this sum:
+$$\left( \frac{\sqrt{17} - 3}{2} \right)^2 = \frac{(\sqrt{17} - 3)^2}{4} = \frac{17 - 6\sqrt{17} + 9}{4} = \frac{26 - 6\sqrt{17}}{4} = \frac{13 - 3\sqrt{17}}{2}$$
+
+However, we made an error in our simplification. Let's re-evaluate the absolute values:
+
+$$|1/(r-2)| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}$$
+$$|1/(s-2)| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}$$
+
+Since $3 + \sqrt{17} &gt; 0$ and $3 - \sqrt{17} &lt; 0$, we have:
+$$|1/(r-2)| = \frac{2}{3 + \sqrt{17}}$$
+$$|1/(s-2)| = \frac{2}{\sqrt{17} - 3}$$
+
+Now, we compute the sum:
+$$|1/(r-2)| + |1/(s-2)| = \frac{2}{3 + \sqrt{17}} + \frac{2}{\sqrt{17} - 3}$$
+
+To combine these fractions, we find a common denominator:
+$$\frac{2(\sqrt{17} - 3) + 2(3 + \sqrt{17})}{(3 + \sqrt{17})(\sqrt{17} - 3)} = \frac{2\sqrt{17} - 6 + 6 + 2\sqrt{17}}{17 - 9} = \frac{4\sqrt{17}}{8} = \frac{\sqrt{17}}{2}$$
+
+Now, we square this sum:
+$$\left( \frac{\sqrt{17}}{2} \right)^2 = \frac{17}{4}$$
+
+Therefore, the value of $(|1/(r-2)| + |1/(s-2)|)^2$ is $\frac{17}{4}$.
+
+#### \boxed{\frac{17}{4}}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-12"><summary><b>第 12 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 2262174602　·　1087 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 332 行 · raw_text</p><div class="original" data-attempt="rl-12" lang="en">To solve the problem, we start by finding the roots of the quadratic equation \(x^2 - 7x + 8 = 0\).
+
+Using the quadratic formula \(x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\), where \(a = 1\), \(b = -7\), and \(c = 8\):
+
+\[
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+\]
+
+Thus, the roots \(r\) and \(s\) are:
+
+\[
+r = \frac{7 + \sqrt{17}}{2}, \quad s = \frac{7 - \sqrt{17}}{2}
+\]
+
+We need to compute \(\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right|\) and then square the result.
+
+First, compute \(r - 2\):
+
+\[
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+\]
+
+Next, compute \(s - 2\):
+
+\[
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+\]
+
+Now, compute \(\frac{1}{r - 2}\):
+
+\[
+\frac{1}{r - 2} = \frac{1}{\frac{3 + \sqrt{17}}{2}} = \frac{2}{3 + \sqrt{17}}
+\]
+
+Rationalize the denominator:
+
+\[
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{6 - 2\sqrt{17}}{9 - 17} = \frac{6 - 2\sqrt{17}}{-8} = \frac{-6 + 2\sqrt{17}}{8} = \frac{-3 + \sqrt{17}}{4}
+\]
+
+Similarly, compute \(\frac{1}{s - 2}\):
+
+\[
+\frac{1}{s - 2} = \frac{1}{\frac{3 - \sqrt{17}}{2}} = \frac{2}{3 - \sqrt{17}}
+\]
+
+Rationalize the denominator:
+
+\[
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{6 + 2\sqrt{17}}{9 - 17} = \frac{6 + 2\sqrt{17}}{-8} = \frac{-6 - 2\sqrt{17}}{8} = \frac{-3 - \sqrt{17}}{4}
+\]
+
+Now, compute the absolute values:
+
+\[
+\left| \frac{-3 + \sqrt{17}}{4} \right| = \frac{\sqrt{17} - 3}{4} \quad \text{(since } \sqrt{17} &gt; 3\text{)}
+\]
+
+\[
+\left| \frac{-3 - \sqrt{17}}{4} \right| = \frac{\sqrt{17} + 3}{4} \quad \text{(since } \sqrt{17} &gt; -3\text{)}
+\]
+
+Add these two absolute values:
+
+\[
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{\sqrt{17} - 3}{4} + \frac{\sqrt{17} + 3}{4} = \frac{2\sqrt{17}}{4} = \frac{\sqrt{17}}{2}
+\]
+
+Square the result:
+
+\[
+\left( \frac{\sqrt{17}}{2} \right)^2 = \frac{17}{4}
+\]
+
+Thus, the final numerical answer is:
+
+#### \frac{17}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-13"><summary><b>第 13 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 1367165166　·　1060 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: e expressions, we rationalize the denominators: For $\frac{2}{3 + \sqrt{17}}$: $$ \frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2( … End: 2} \right| = \frac{3}{2} $$ Finally, we square this result: $$ \left( \frac{3}{2} \right)^2 = \frac{9}{4} $$ #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 333 行 · raw_text</p><div class="original" data-attempt="rl-13" lang="en">To solve the problem, we first need to find the roots $r$ and $s$ of the quadratic equation $x^2 - 7x + 8 = 0$. Using the quadratic formula, we have:
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+Here, $a = 1$, $b = -7$, and $c = 8$. Plugging in these values, we get:
+
+$$
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+$$
+
+So the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+Next, we need to find the value of $\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right|$. Let's compute $r - 2$ and $s - 2$:
+
+$$
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+$$
+
+$$
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+$$
+
+Now, compute the absolute values:
+
+$$
+\left| \frac{1}{r - 2} \right| = \left| \frac{1}{\frac{3 + \sqrt{17}}{2}} \right| = \left| \frac{2}{3 + \sqrt{17}} \right|
+$$
+
+$$
+\left| \frac{1}{s - 2} \right| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \left| \frac{2}{3 - \sqrt{17}} \right|
+$$
+
+To simplify these expressions, we rationalize the denominators:
+
+For $\frac{2}{3 + \sqrt{17}}$:
+
+$$
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{6 - 2\sqrt{17}}{9 - 17} = \frac{6 - 2\sqrt{17}}{-8} = \frac{-6 + 2\sqrt{17}}{8} = \frac{-3 + \sqrt{17}}{4}
+$$
+
+For $\frac{2}{3 - \sqrt{17}}$:
+
+$$
+\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{(3)^2 - (\sqrt{17})^2} = \frac{6 + 2\sqrt{17}}{9 - 17} = \frac{6 + 2\sqrt{17}}{-8} = \frac{-6 - 2\sqrt{17}}{8} = \frac{-3 - \sqrt{17}}{4}
+$$
+
+Now, summing these two absolute values:
+
+$$
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{-3 + \sqrt{17}}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{-3 + \sqrt{17} - 3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}
+$$
+
+Since the absolute value is always non-negative, we take the positive value:
+
+$$
+\left| \frac{1}{r - 2} \right| + \left| \frac{1}{s - 2} \right| = \frac{3}{2}
+$$
+
+Finally, we square this result:
+
+$$
+\left( \frac{3}{2} \right)^2 = \frac{9}{4}
+$$
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-14"><summary><b>第 14 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 1463054407　·　1028 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: e expressions, we rationalize the denominators: $$\left|\frac{2}{3 + \sqrt{17}}\right| = \left|\frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})}\right|  … End: ght)^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4}$$ Therefore, the value of the expression is $\frac{9}{4}$. #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 334 行 · raw_text</p><div class="original" data-attempt="rl-14" lang="en">To solve the problem, we need to find the roots of the quadratic equation $x^2 - 7x + 8 = 0$ and then compute the expression $(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|)^2$.
+
+First, we find the roots of the quadratic equation. The quadratic formula gives us:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+where $a = 1$, $b = -7$, and $c = 8$. Plugging in these values, we get:
+$$x = \frac{7 \pm \sqrt{(-7)^2 - 4(1)(8)}}{2(1)}$$
+$$x = \frac{7 \pm \sqrt{49 - 32}}{2}$$
+$$x = \frac{7 \pm \sqrt{17}}{2}$$
+
+So the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+Now, we need to compute the expression $(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|)^2$.
+
+Let's compute $r - 2$ and $s - 2$ first:
+$$r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}$$
+$$s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}$$
+
+Now, we compute the absolute values:
+$$\left|\frac{1}{r-2}\right| = \left|\frac{1}{\frac{3 + \sqrt{17}}{2}}\right| = \left|\frac{2}{3 + \sqrt{17}}\right|$$
+$$\left|\frac{1}{s-2}\right| = \left|\frac{1}{\frac{3 - \sqrt{17}}{2}}\right| = \left|\frac{2}{3 - \sqrt{17}}\right|$$
+
+To simplify these expressions, we rationalize the denominators:
+$$\left|\frac{2}{3 + \sqrt{17}}\right| = \left|\frac{2(3 - \sqrt{17})}{(3 + \sqrt{17})(3 - \sqrt{17})}\right| = \left|\frac{2(3 - \sqrt{17})}{9 - 17}\right| = \left|\frac{2(3 - \sqrt{17})}{-8}\right| = \left|\frac{-3 + \sqrt{17}}{4}\right| = \frac{3 - \sqrt{17}}{4}$$
+$$\left|\frac{2}{3 - \sqrt{17}}\right| = \left|\frac{2(3 + \sqrt{17})}{(3 - \sqrt{17})(3 + \sqrt{17})}\right| = \left|\frac{2(3 + \sqrt{17})}{9 - 17}\right| = \left|\frac{2(3 + \sqrt{17})}{-8}\right| = \left|\frac{-3 - \sqrt{17}}{4}\right| = \frac{3 + \sqrt{17}}{4}$$
+
+Now, we add these two absolute values:
+$$\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right| = \frac{3 - \sqrt{17}}{4} + \frac{3 + \sqrt{17}}{4} = \frac{6}{4} = \frac{3}{2}$$
+
+Finally, we square this result:
+$$\left(\left|\frac{1}{r-2}\right| + \left|\frac{1}{s-2}\right|\right)^2 = \left(\frac{3}{2}\right)^2 = \frac{9}{4}$$
+
+Therefore, the value of the expression is $\frac{9}{4}$.
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-15"><summary><b>第 15 次</b>　数值错误　·　<span class="tag">未确认完整解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 incorrect　·　提取值 9/4　·　终止 eos　·　采样种子 3821630783　·　980 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Working: e expressions, we rationalize the denominators: For $|1/(r-2)|$: $$\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})} … End: (-\frac{3}{2}\right)^2 = \frac{9}{4}$$ Therefore, the value of $(|1/(r-2)| + |1/(s-2)|)^2$ is $\frac{9}{4}$. #### \frac{9}{4}</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 335 行 · raw_text</p><div class="original" data-attempt="rl-15" lang="en">To solve the problem, we start by finding the roots of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+The roots are given by the quadratic formula:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+For $a = 1$, $b = -7$, and $c = 8$, we have:
+$$x = \frac{7 \pm \sqrt{(-7)^2 - 4(1)(8)}}{2(1)} = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}$$
+So the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+We need to find the value of $(|1/(r-2)| + |1/(s-2)|)^2$.
+
+First, let's compute $r - 2$ and $s - 2$:
+$$r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}$$
+$$s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}$$
+
+Now, we need to find the absolute values of the reciprocals of these expressions.
+
+For $|1/(r-2)|$:
+$$|1/(r-2)| = \left| \frac{1}{\frac{3 + \sqrt{17}}{2}} \right| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}$$
+
+For $|1/(s-2)|$:
+$$|1/(s-2)| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}$$
+
+To simplify these expressions, we rationalize the denominators:
+
+For $|1/(r-2)|$:
+$$\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{\sqrt{17} - 3}{4}$$
+
+For $|1/(s-2)|$:
+$$\frac{2}{3 - \sqrt{17}} \cdot \frac{3 + \sqrt{17}}{3 + \sqrt{17}} = \frac{2(3 + \sqrt{17})}{9 - 17} = \frac{2(3 + \sqrt{17})}{-8} = \frac{-(3 + \sqrt{17})}{4} = \frac{-3 - \sqrt{17}}{4}$$
+
+Now, we add these two absolute values:
+$$|1/(r-2)| + |1/(s-2)| = \frac{\sqrt{17} - 3}{4} + \frac{-3 - \sqrt{17}}{4} = \frac{\sqrt{17} - 3 - 3 - \sqrt{17}}{4} = \frac{-6}{4} = -\frac{3}{2}$$
+
+Since we are squaring this sum, the negative sign disappears:
+$$\left(|1/(r-2)| + |1/(s-2)|\right)^2 = \left(-\frac{3}{2}\right)^2 = \frac{9}{4}$$
+
+Therefore, the value of $(|1/(r-2)| + |1/(s-2)|)^2$ is $\frac{9}{4}$.
+
+#### \frac{9}{4}&lt;|endoftext|&gt;</div></div></details><details class="entry" id="rl-16"><summary><b>第 16 次</b>　原评分命中　·　<span class="tag">确认解出</span></summary><div class="detail"><p class="meta fixed">v4 状态 correct　·　提取值 17/4　·　终止 eos　·　采样种子 2584811763　·　932 个输出 token</p><h3>推导复核依据</h3><div class="evidence content" lang="en">Rationalizes the signed reciprocals using 3±√17, handles the opposite signs, and obtains the sum of absolute values √17/2, whose square is 17/4.</div><h3>原始回答</h3><p class="meta">familiar/rl/samples.jsonl · 第 336 行 · raw_text</p><div class="original" data-attempt="rl-16" lang="en">To solve the problem, we first find the roots of the quadratic equation $x^2 - 7x + 8 = 0$.
+
+Using the quadratic formula $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, where $a = 1$, $b = -7$, and $c = 8$:
+
+$$
+x = \frac{7 \pm \sqrt{49 - 32}}{2} = \frac{7 \pm \sqrt{17}}{2}
+$$
+
+Thus, the roots are $r = \frac{7 + \sqrt{17}}{2}$ and $s = \frac{7 - \sqrt{17}}{2}$.
+
+Next, we need to compute $|1/(r-2)| + |1/(s-2)|$ and then square the result.
+
+First, compute $r - 2$ and $s - 2$:
+
+$$
+r - 2 = \frac{7 + \sqrt{17}}{2} - 2 = \frac{7 + \sqrt{17} - 4}{2} = \frac{3 + \sqrt{17}}{2}
+$$
+
+$$
+s - 2 = \frac{7 - \sqrt{17}}{2} - 2 = \frac{7 - \sqrt{17} - 4}{2} = \frac{3 - \sqrt{17}}{2}
+$$
+
+Now, compute $|1/(r-2)|$ and $|1/(s-2)|$:
+
+$$
+|1/(r-2)| = \left| \frac{1}{\frac{3 + \sqrt{17}}{2}} \right| = \left| \frac{2}{3 + \sqrt{17}} \right| = \frac{2}{3 + \sqrt{17}}
+$$
+
+$$
+|1/(s-2)| = \left| \frac{1}{\frac{3 - \sqrt{17}}{2}} \right| = \left| \frac{2}{3 - \sqrt{17}} \right| = \frac{2}{3 - \sqrt{17}}
+$$
+
+Since $\sqrt{17} &gt; 0$, $3 + \sqrt{17} &gt; 0$ and $3 - \sqrt{17} &lt; 0$. Thus:
+
+$$
+|1/(r-2)| = \frac{2}{3 + \sqrt{17}}, \quad |1/(s-2)| = \frac{2}{\sqrt{17} - 3}
+$$
+
+We can rationalize the denominators:
+
+$$
+\frac{2}{3 + \sqrt{17}} \cdot \frac{3 - \sqrt{17}}{3 - \sqrt{17}} = \frac{2(3 - \sqrt{17})}{9 - 17} = \frac{2(3 - \sqrt{17})}{-8} = \frac{\sqrt{17} - 3}{4}
+$$
+
+$$
+\frac{2}{\sqrt{17} - 3} \cdot \frac{\sqrt{17} + 3}{\sqrt{17} + 3} = \frac{2(\sqrt{17} + 3)}{17 - 9} = \frac{2(\sqrt{17} + 3)}{8} = \frac{\sqrt{17} + 3}{4}
+$$
+
+Adding these two:
+
+$$
+|1/(r-2)| + |1/(s-2)| = \frac{\sqrt{17} - 3}{4} + \frac{\sqrt{17} + 3}{4} = \frac{2\sqrt{17}}{4} = \frac{\sqrt{17}}{2}
+$$
+
+Now, square the result:
+
+$$
+\left( \frac{\sqrt{17}}{2} \right)^2 = \frac{17}{4}
+$$
+
+Thus, the final numerical answer is:
+
+#### \dfrac{17}{4}&lt;|endoftext|&gt;</div></div></details></section><nav style="margin-top:2rem"><a href="index.html">返回题目目录</a></nav></main></body></html>

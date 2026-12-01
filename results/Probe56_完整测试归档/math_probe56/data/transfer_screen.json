@@ -1,0 +1,35 @@
+{
+  "definite_integrals": {
+    "definition": "Evaluate a definite integral or recover an unknown from a specified integral constraint. Area, symmetry and algebra remain shared prerequisites.",
+    "regex": "\\bintegr(?:al|als|ate|ation)\\b|\\\\int\\b|area under|antiderivative|accumulat(?:ed|ion)|signed area|area between.*curv",
+    "reviewed_hits": {}
+  },
+  "spanning_trees": {
+    "definition": "Count spanning trees of a finite undirected graph, possibly subject to edge constraints. Geometric vertices and generic counting are shared prerequisites.",
+    "regex": "spanning tree|\\bdigraph\\b|undirected|connected graph|simple graph|connected network|acyclic|connect all|no cycles|every vertex|vertices.*edges|edges.*vertices",
+    "reviewed_hits": {}
+  },
+  "binary_error_control": {
+    "definition": "Reason about binary codewords and detection or correction under corruption. Binary representations and ordinary parity already occur in contest mathematics.",
+    "regex": "Hamming|codeword|parity (?:bit|check)|error.{0,14}(detect|correct)|syndrome|binary code|bit (?:flip|error)|binary string|bit string",
+    "reviewed_hits": {}
+  },
+  "state_dependent_chains": {
+    "definition": "Track unequal transition laws in a finite random process. When a rule uses the preceding move or a hidden mode, the state must include that information. Conditional probability and successive draws are shared.",
+    "regex": "markov|transition|absorbing|stationary|steady.state|random walk|current state|consecutive|previous (?:day|step|state|turn|roll)|next (?:day|step|state|turn|roll)|until",
+    "reviewed_hits": {
+      "math-l4-train-algebra-0231": "Deterministic daily doubling.",
+      "math-l4-train-algebra-1046": "Deterministic allocation of coins.",
+      "math-l4-train-algebra-0199": "Sums of consecutive integers.",
+      "math-l4-train-prealgebra-0214": "Inequality for consecutive integers.",
+      "math-l4-train-counting_and_probability-0044": "Related stopping event on i.i.d. die rolls. The next-roll law is uniform regardless of the previous face, and the conditional hazard for a repeat is constant.",
+      "math-l4-train-number_theory-0170": "Divisibility of consecutive integers.",
+      "math-l4-train-algebra-0071": "Product of consecutive page numbers.",
+      "math-l4-train-counting_and_probability-0672": "Block ordering in a random permutation of a fixed bag. Draw probabilities depend on the remaining inventory.",
+      "math-l4-train-number_theory-0184": "Sums of consecutive integers.",
+      "math-l4-train-number_theory-0748": "Deterministic traversal pattern.",
+      "math-l4-train-algebra-1510": "Sums of even integers.",
+      "math-l4-train-algebra-0929": "Sums of consecutive integers."
+    }
+  }
+}

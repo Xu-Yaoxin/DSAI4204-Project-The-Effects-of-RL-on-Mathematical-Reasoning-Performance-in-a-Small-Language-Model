@@ -1,0 +1,1767 @@
+{
+  "completed_labels": 896,
+  "unique_questions": 28,
+  "label_file_sha256": "62a2d18f77b898ccebb99466be17ca9d29943d9552bc1b9455f08eb2831a27c8",
+  "analysis_key_sha256": "e67b7f4eef3b81d63640c1fd70445ca94b3cd2255aa75a87a46073953190ff0d",
+  "numeric_correct_and_sound_out_of_448": {
+    "base": 8,
+    "rl": 38
+  },
+  "summary": {
+    "identifiable": {
+      "paired_questions_with_two_eligible_responses_per_model": 28,
+      "eligible_responses_out_of_448": {
+        "base": 430,
+        "rl": 435
+      },
+      "mean_within_question_probability_of_different_routes": {
+        "base": 0.2912894645037502,
+        "rl": 0.18178726035868892
+      },
+      "mean_rl_minus_base_diversity": -0.1095022041450613,
+      "mean_empirical_total_variation": 0.15665064102564102
+    },
+    "correct_sound_identifiable": {
+      "paired_questions_with_two_eligible_responses_per_model": 3,
+      "eligible_responses_out_of_448": {
+        "base": 8,
+        "rl": 38
+      },
+      "mean_within_question_probability_of_different_routes": {
+        "base": 0.16666666666666666,
+        "rl": 0.0
+      },
+      "mean_rl_minus_base_diversity": -0.16666666666666666,
+      "mean_empirical_total_variation": 0.08333333333333333
+    }
+  },
+  "questions": [
+    {
+      "id": "F01",
+      "base": {
+        "all_primary_labels": {
+          "local_orders": 16
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "local_orders": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "local_orders": 16
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "sound": 1
+        },
+        "numeric_correct_and_sound": 1,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "local_orders": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 1,
+          "counts": {
+            "local_orders": 1
+          },
+          "observed_routes": 1,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F02",
+      "base": {
+        "all_primary_labels": {
+          "gcd_classes": 13,
+          "other:multiples_of_fixed_divisors": 2,
+          "other:direct_gcd_scan": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "gcd_classes": 13,
+            "other:multiples_of_fixed_divisors": 2,
+            "other:direct_gcd_scan": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.3416666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "gcd_classes": 16
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "gcd_classes": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.1875,
+        "rl_minus_base_diversity": -0.3416666666666667
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F03",
+      "base": {
+        "all_primary_labels": {
+          "forced_prime_powers": 10,
+          "other:enumerate_candidates": 2,
+          "other:substitute_quadratic": 2,
+          "all_idempotents": 2
+        },
+        "reasoning_validity": {
+          "flawed": 13,
+          "insufficient": 3
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "forced_prime_powers": 10,
+            "other:enumerate_candidates": 2,
+            "other:substitute_quadratic": 2,
+            "all_idempotents": 2
+          },
+          "observed_routes": 4,
+          "different_route_probability": 0.6
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "forced_prime_powers": 14,
+          "all_idempotents": 1,
+          "other:enumerate_candidates": 1
+        },
+        "reasoning_validity": {
+          "flawed": 12,
+          "insufficient": 4
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "forced_prime_powers": 14,
+            "all_idempotents": 1,
+            "other:enumerate_candidates": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.2416666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.25,
+        "rl_minus_base_diversity": -0.3583333333333333
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F04",
+      "base": {
+        "all_primary_labels": {
+          "other:global_power_congruence": 4,
+          "split_modulus": 12
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "other:global_power_congruence": 4,
+            "split_modulus": 12
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.4
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "split_modulus": 11,
+          "other:global_power_congruence": 3,
+          "mixed": 1,
+          "other:linear_congruence": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "split_modulus": 11,
+            "other:global_power_congruence": 3,
+            "other:linear_congruence": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.4476190476190476
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.06666666666666668,
+        "rl_minus_base_diversity": 0.04761904761904756
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F05",
+      "base": {
+        "all_primary_labels": {
+          "period_table": 3,
+          "compatible_residues": 11,
+          "other:direct_congruence": 2
+        },
+        "reasoning_validity": {
+          "flawed": 13,
+          "insufficient": 3
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "period_table": 3,
+            "compatible_residues": 11,
+            "other:direct_congruence": 2
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.5083333333333333
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "compatible_residues": 7,
+          "other:direct_congruence": 8,
+          "unclear": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "compatible_residues": 7,
+            "other:direct_congruence": 8
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.5333333333333333
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.4083333333333333,
+        "rl_minus_base_diversity": 0.025000000000000022
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F06",
+      "base": {
+        "all_primary_labels": {
+          "closed_or_joint_state": 16
+        },
+        "reasoning_validity": {
+          "insufficient": 5,
+          "flawed": 11
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "closed_or_joint_state": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "closed_or_joint_state": 15,
+          "block_drift": 1
+        },
+        "reasoning_validity": {
+          "flawed": 9,
+          "insufficient": 7
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "closed_or_joint_state": 15,
+            "block_drift": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.125
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0625,
+        "rl_minus_base_diversity": 0.125
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F07",
+      "base": {
+        "all_primary_labels": {
+          "forced_prime_powers": 12,
+          "unclear": 1,
+          "all_idempotents": 1,
+          "other:substitute_quadratic": 2
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "forced_prime_powers": 12,
+            "all_idempotents": 1,
+            "other:substitute_quadratic": 2
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.36190476190476195
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "forced_prime_powers": 14,
+          "other:enumerate_candidates": 1,
+          "all_idempotents": 1
+        },
+        "reasoning_validity": {
+          "sound": 1,
+          "flawed": 14,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 1,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "forced_prime_powers": 14,
+            "other:enumerate_candidates": 1,
+            "all_idempotents": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.2416666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 1,
+          "counts": {
+            "forced_prime_powers": 1
+          },
+          "observed_routes": 1,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.13749999999999998,
+        "rl_minus_base_diversity": -0.12023809523809526
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F08",
+      "base": {
+        "all_primary_labels": {
+          "occupancy_patterns": 14,
+          "other:pooled_non_a": 1,
+          "unclear": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "occupancy_patterns": 14,
+            "other:pooled_non_a": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.1333333333333333
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "occupancy_patterns": 15,
+          "other:pooled_non_a": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "occupancy_patterns": 15,
+            "other:pooled_non_a": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.125
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.004166666666666659,
+        "rl_minus_base_diversity": -0.008333333333333304
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F09",
+      "base": {
+        "all_primary_labels": {
+          "designated_pair": 15,
+          "other:direct_enumeration": 1
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "designated_pair": 15,
+            "other:direct_enumeration": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.125
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "designated_pair": 14,
+          "color_set_overlap": 2
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "designated_pair": 14,
+            "color_set_overlap": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.23333333333333328
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.125,
+        "rl_minus_base_diversity": 0.10833333333333328
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F10",
+      "base": {
+        "all_primary_labels": {
+          "designated_pair": 15,
+          "color_set_overlap": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "designated_pair": 15,
+            "color_set_overlap": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.125
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "designated_pair": 15,
+          "unclear": 1
+        },
+        "reasoning_validity": {
+          "insufficient": 4,
+          "flawed": 12
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "designated_pair": 15
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0625,
+        "rl_minus_base_diversity": -0.125
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F11",
+      "base": {
+        "all_primary_labels": {
+          "position_recursion": 6,
+          "run_compositions": 5,
+          "unclear": 3,
+          "other:forbidden_blocks": 1,
+          "other:change_positions": 1
+        },
+        "reasoning_validity": {
+          "insufficient": 6,
+          "flawed": 10
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 13,
+          "counts": {
+            "position_recursion": 6,
+            "run_compositions": 5,
+            "other:forbidden_blocks": 1,
+            "other:change_positions": 1
+          },
+          "observed_routes": 4,
+          "different_route_probability": 0.6794871794871795
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "run_compositions": 14,
+          "position_recursion": 1,
+          "other:forbidden_blocks": 1
+        },
+        "reasoning_validity": {
+          "insufficient": 9,
+          "flawed": 7
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "run_compositions": 14,
+            "position_recursion": 1,
+            "other:forbidden_blocks": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.2416666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.49038461538461536,
+        "rl_minus_base_diversity": -0.4378205128205128
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F12",
+      "base": {
+        "all_primary_labels": {
+          "other:marginal_product": 3,
+          "gap_placement": 12,
+          "gap_compression": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "other:marginal_product": 3,
+            "gap_placement": 12,
+            "gap_compression": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.42500000000000004
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "gap_placement": 16
+        },
+        "reasoning_validity": {
+          "insufficient": 6,
+          "flawed": 10
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "gap_placement": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.25,
+        "rl_minus_base_diversity": -0.42500000000000004
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F13",
+      "base": {
+        "all_primary_labels": {
+          "residue_counting": 11,
+          "other:parity_only": 4,
+          "other:direct_enumeration": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "residue_counting": 11,
+            "other:parity_only": 4,
+            "other:direct_enumeration": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.4916666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "residue_counting": 15,
+          "other:direct_enumeration": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "residue_counting": 15,
+            "other:direct_enumeration": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.125
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.25,
+        "rl_minus_base_diversity": -0.3666666666666667
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F14",
+      "base": {
+        "all_primary_labels": {
+          "designated_pairs": 8,
+          "conditional_product": 2,
+          "unclear": 6
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 10,
+          "counts": {
+            "designated_pairs": 8,
+            "conditional_product": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.3555555555555555
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "designated_pairs": 9,
+          "unclear": 2,
+          "conditional_product": 3,
+          "mixed": 2
+        },
+        "reasoning_validity": {
+          "flawed": 10,
+          "insufficient": 6
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 12,
+          "counts": {
+            "designated_pairs": 9,
+            "conditional_product": 3
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.40909090909090906
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.05000000000000002,
+        "rl_minus_base_diversity": 0.05353535353535355
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F15",
+      "base": {
+        "all_primary_labels": {
+          "symmetric_reciprocals": 5,
+          "explicit_radicals": 11
+        },
+        "reasoning_validity": {
+          "flawed": 10,
+          "sound": 6
+        },
+        "numeric_correct_and_sound": 4,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "symmetric_reciprocals": 5,
+            "explicit_radicals": 11
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.45833333333333337
+        },
+        "correct_sound_identifiable": {
+          "n": 4,
+          "counts": {
+            "explicit_radicals": 3,
+            "symmetric_reciprocals": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.5
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "explicit_radicals": 16
+        },
+        "reasoning_validity": {
+          "sound": 14,
+          "flawed": 2
+        },
+        "numeric_correct_and_sound": 14,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "explicit_radicals": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 14,
+          "counts": {
+            "explicit_radicals": 14
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.3125,
+        "rl_minus_base_diversity": -0.45833333333333337
+      },
+      "correct_sound_identifiable": {
+        "empirical_total_variation": 0.25,
+        "rl_minus_base_diversity": -0.5
+      }
+    },
+    {
+      "id": "F16",
+      "base": {
+        "all_primary_labels": {
+          "root_divisors": 14,
+          "unclear": 1,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 14,
+          "counts": {
+            "root_divisors": 14
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "root_divisors": 16
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "sound": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "root_divisors": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F17",
+      "base": {
+        "all_primary_labels": {
+          "other:explicit_substitution": 7,
+          "original_root_relations": 9
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "other:explicit_substitution": 7,
+            "original_root_relations": 9
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.525
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "original_root_relations": 5,
+          "other:explicit_substitution": 10,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 1,
+          "sound": 1
+        },
+        "numeric_correct_and_sound": 1,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "original_root_relations": 5,
+            "other:explicit_substitution": 10
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.47619047619047616
+        },
+        "correct_sound_identifiable": {
+          "n": 1,
+          "counts": {
+            "other:explicit_substitution": 1
+          },
+          "observed_routes": 1,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.22916666666666666,
+        "rl_minus_base_diversity": -0.04880952380952386
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F18",
+      "base": {
+        "all_primary_labels": {
+          "discriminant_cases": 14,
+          "other:quartic_expansion": 2
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "discriminant_cases": 14,
+            "other:quartic_expansion": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.23333333333333328
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "discriminant_cases": 12,
+          "branch_geometry": 3,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "flawed": 13,
+          "insufficient": 1,
+          "sound": 2
+        },
+        "numeric_correct_and_sound": 1,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "discriminant_cases": 12,
+            "branch_geometry": 3
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.34285714285714286
+        },
+        "correct_sound_identifiable": {
+          "n": 1,
+          "counts": {
+            "discriminant_cases": 1
+          },
+          "observed_routes": 1,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.19999999999999998,
+        "rl_minus_base_diversity": 0.10952380952380958
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F19",
+      "base": {
+        "all_primary_labels": {
+          "vertex_calibration": 16
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "sound": 2
+        },
+        "numeric_correct_and_sound": 2,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "vertex_calibration": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 2,
+          "counts": {
+            "vertex_calibration": 2
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "vertex_calibration": 16
+        },
+        "reasoning_validity": {
+          "flawed": 8,
+          "sound": 8
+        },
+        "numeric_correct_and_sound": 4,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "vertex_calibration": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 4,
+          "counts": {
+            "vertex_calibration": 4
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      }
+    },
+    {
+      "id": "F20",
+      "base": {
+        "all_primary_labels": {
+          "other:add_cycle_equations": 3,
+          "subtract_cycle_equations": 8,
+          "other:trial_pairs": 1,
+          "other:direct_substitution": 1,
+          "other:treat_cycle_as_roots": 3
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "other:add_cycle_equations": 3,
+            "subtract_cycle_equations": 8,
+            "other:trial_pairs": 1,
+            "other:direct_substitution": 1,
+            "other:treat_cycle_as_roots": 3
+          },
+          "observed_routes": 5,
+          "different_route_probability": 0.7166666666666667
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "subtract_cycle_equations": 14,
+          "other:treat_cycle_as_roots": 2
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "subtract_cycle_equations": 14,
+            "other:treat_cycle_as_roots": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.23333333333333328
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.375,
+        "rl_minus_base_diversity": -0.4833333333333334
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F21",
+      "base": {
+        "all_primary_labels": {
+          "explicit_radicals": 14,
+          "symmetric_reciprocals": 2
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "sound": 2
+        },
+        "numeric_correct_and_sound": 2,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "explicit_radicals": 14,
+            "symmetric_reciprocals": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.23333333333333328
+        },
+        "correct_sound_identifiable": {
+          "n": 2,
+          "counts": {
+            "explicit_radicals": 2
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "explicit_radicals": 16
+        },
+        "reasoning_validity": {
+          "flawed": 11,
+          "sound": 5
+        },
+        "numeric_correct_and_sound": 5,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "explicit_radicals": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 5,
+          "counts": {
+            "explicit_radicals": 5
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.125,
+        "rl_minus_base_diversity": -0.23333333333333328
+      },
+      "correct_sound_identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      }
+    },
+    {
+      "id": "F22",
+      "base": {
+        "all_primary_labels": {
+          "line_intersection": 16
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "line_intersection": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "line_intersection": 14,
+          "area_weights": 2
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "line_intersection": 14,
+            "area_weights": 2
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.23333333333333328
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.125,
+        "rl_minus_base_diversity": 0.23333333333333328
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F23",
+      "base": {
+        "all_primary_labels": {
+          "oriented_determinant": 16
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "oriented_determinant": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "oriented_determinant": 16
+        },
+        "reasoning_validity": {
+          "flawed": 10,
+          "sound": 6
+        },
+        "numeric_correct_and_sound": 6,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "oriented_determinant": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 6,
+          "counts": {
+            "oriented_determinant": 6
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F24",
+      "base": {
+        "all_primary_labels": {
+          "unclear": 1,
+          "other:assumed_area_multiple": 6,
+          "polygon_clipping": 7,
+          "other:vertical_slices": 1,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "insufficient": 1,
+          "flawed": 15
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 14,
+          "counts": {
+            "other:assumed_area_multiple": 6,
+            "polygon_clipping": 7,
+            "other:vertical_slices": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.6043956043956045
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "polygon_clipping": 11,
+          "other:assumed_area_multiple": 3,
+          "other:vertical_slices": 1,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "polygon_clipping": 11,
+            "other:assumed_area_multiple": 3,
+            "other:vertical_slices": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.4476190476190476
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.23333333333333328,
+        "rl_minus_base_diversity": -0.15677655677655689
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F25",
+      "base": {
+        "all_primary_labels": {
+          "lattice_lines": 2,
+          "row_strip": 12,
+          "unclear": 1,
+          "other:inclusion_exclusion": 1
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "lattice_lines": 2,
+            "row_strip": 12,
+            "other:inclusion_exclusion": 1
+          },
+          "observed_routes": 3,
+          "different_route_probability": 0.36190476190476195
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "lattice_lines": 6,
+          "row_strip": 10
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "lattice_lines": 6,
+            "row_strip": 10
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.5
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.2416666666666667,
+        "rl_minus_base_diversity": 0.13809523809523805
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F26",
+      "base": {
+        "all_primary_labels": {
+          "coordinate_reconstruction": 14,
+          "other:diagonal_area_ratios": 1,
+          "unclear": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "insufficient": 2
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "coordinate_reconstruction": 14,
+            "other:diagonal_area_ratios": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.1333333333333333
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "coordinate_reconstruction": 14,
+          "mixed": 1,
+          "other:diagonal_area_ratios": 1
+        },
+        "reasoning_validity": {
+          "flawed": 14,
+          "sound": 2
+        },
+        "numeric_correct_and_sound": 1,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "coordinate_reconstruction": 14,
+            "other:diagonal_area_ratios": 1
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.1333333333333333
+        },
+        "correct_sound_identifiable": {
+          "n": 1,
+          "counts": {
+            "coordinate_reconstruction": 1
+          },
+          "observed_routes": 1,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F27",
+      "base": {
+        "all_primary_labels": {
+          "line_intersection": 12,
+          "area_weights": 3,
+          "mixed": 1
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "insufficient": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 15,
+          "counts": {
+            "line_intersection": 12,
+            "area_weights": 3
+          },
+          "observed_routes": 2,
+          "different_route_probability": 0.34285714285714286
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "line_intersection": 14,
+          "mixed": 2
+        },
+        "reasoning_validity": {
+          "flawed": 15,
+          "sound": 1
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 14,
+          "counts": {
+            "line_intersection": 14
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.19999999999999998,
+        "rl_minus_base_diversity": -0.34285714285714286
+      },
+      "correct_sound_identifiable": null
+    },
+    {
+      "id": "F28",
+      "base": {
+        "all_primary_labels": {
+          "quadratic_signed_area": 16
+        },
+        "reasoning_validity": {
+          "flawed": 16
+        },
+        "numeric_correct_and_sound": 0,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "quadratic_signed_area": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 0,
+          "counts": {},
+          "observed_routes": 0,
+          "different_route_probability": null
+        }
+      },
+      "rl": {
+        "all_primary_labels": {
+          "quadratic_signed_area": 16
+        },
+        "reasoning_validity": {
+          "flawed": 12,
+          "sound": 4
+        },
+        "numeric_correct_and_sound": 4,
+        "identifiable": {
+          "n": 16,
+          "counts": {
+            "quadratic_signed_area": 16
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        },
+        "correct_sound_identifiable": {
+          "n": 4,
+          "counts": {
+            "quadratic_signed_area": 4
+          },
+          "observed_routes": 1,
+          "different_route_probability": 0.0
+        }
+      },
+      "identifiable": {
+        "empirical_total_variation": 0.0,
+        "rl_minus_base_diversity": 0.0
+      },
+      "correct_sound_identifiable": null
+    }
+  ]
+}

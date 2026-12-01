@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>异常案例分析</title><style>
+:root{color-scheme:light;--ink:#183541;--muted:#506773;--accent:#11615e;--line:#c9d9d7;--paper:#fff;--alt:#f1f6f5}*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:16px/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:36px clamp(18px,4.5vw,68px) 64px;background:var(--paper);min-height:100vh}a{color:var(--accent);text-underline-offset:.22em}a:focus-visible,.table-wrap:focus-visible{outline:3px solid #b36c18;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:14px 28px;padding-bottom:15px;border-bottom:1px solid var(--line);font-size:.93rem}h1,h2,h3{line-height:1.35;text-wrap:pretty}h1{font-size:clamp(1.85rem,4.2vw,2.75rem);margin:1em 0 .55em;letter-spacing:-.025em}h2{font-size:1.42rem;margin:2.05em 0 .55em}h3{font-size:1.12rem}p{margin:.9em 0}li{margin:.42em 0}figure{margin:1em 0}img{max-width:100%;height:auto;display:block;margin:1em auto}pre{padding:.85em 1.2em;border-radius:6px;background:var(--alt);overflow:auto}code{color:#24515d;overflow-wrap:anywhere}pre code{overflow-wrap:normal}table{border-collapse:collapse;font-size:.88rem;line-height:1.48;min-width:70%}.table-wrap{overflow-x:auto;margin:1.1rem 0 1.3rem}th,td{padding:.58rem .64rem;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}th{background:#e5efec;text-align:left;font-weight:650}tbody tr:nth-child(even){background:#f7faf9}.leading{color:var(--muted);font-size:1.05rem;margin-bottom:1.85rem}.home{max-width:1000px}.home h2{margin-top:1.6em}.reports{list-style:none;padding:0;margin:0}.reports li{border-top:1px solid var(--line);padding:1rem 0;margin:0;display:grid;gap:.2em 1.1rem;grid-template-columns:1fr auto;align-items:baseline}.reports a:first-child{font-weight:650;font-size:1.2rem}.reports p{margin:.25rem 0 0;color:var(--muted);grid-column:1/-1}.source{font-size:.86rem}.reader{display:inline-block;padding:.62rem 1.05rem;background:var(--accent);color:white;text-decoration:none;border-radius:5px;font-weight:600}.reader:hover{text-decoration:underline}.audit{margin-top:1.25rem;font-variant-numeric:tabular-nums}.audit strong{font-weight:650;color:var(--ink)}.skip{position:absolute;top:-10rem}.skip:focus{top:.5rem;background:white;padding:.4rem}.home footer{color:var(--muted);border-top:1px solid var(--line);margin-top:1.6rem;padding-top:.9rem;font-size:.9rem}@media(max-width:620px){main{padding:22px 16px 46px}table{min-width: max-content;max-width:100%}th,td{max-width:23em}nav{gap:9px 16px}}@media print{body,main{background:white}main{padding:0;max-width:none}nav,.skip{display:none}.table-wrap{overflow:visible}table{min-width:0;font-size:8pt}tr,figure{break-inside:avoid}h1,h2{break-after:avoid}a{color:inherit}}
+</style></head><body><a class="skip" href="#report">跳到报告正文</a><main><nav aria-label="归档导航"><a href="../打开归档.html">返回归档首页</a><a href="../逐题阅读/index.html">逐题查阅回答</a><a href="../probe56_review/anomalies/findings_zh.md">原始 Markdown 文件</a></nav><article id="report"><h1>56 题补充分析：答对以后，模型又做了什么？</h1>
+<p>在这批 1,792 份回答中，可以找到三种看最终分数时容易混淆的表现：推导已经完成，生成却停不下来；最终答案相当稳定，却反复漏掉同一种合法情形；模型写出了检查规则，却没有把它用在自己的结论上。以下案例是看过结果后的探索性选例。涉及出现次数时给出分母，涉及单条行为时给出题号、模型与从 1 开始的采样序号。</p>
+<h2>1. 写对了、认定这是最终答案，又继续生成</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">回答</th>
+<th scope="col">留下的正确结论</th>
+<th scope="col" style="text-align:right">写完所引结论的时间</th>
+<th scope="col">接下来发生了什么</th>
+<th scope="col">正式结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F03 · RL 第 12 次</td>
+<td>列全 10 个三位数，求和后写出 <code>#### 5230</code></td>
+<td style="text-align:right">214.74 秒</td>
+<td>复述原题，重新开始做，又写了 85.40 秒</td>
+<td>300 秒超时，记零；RL 全题 0/16</td>
+</tr>
+<tr>
+<td>F17 · RL 第 13 次</td>
+<td>利用两变量的和 19/26、积 1/13 算出立方和 3895/17576，并称其为最终答案</td>
+<td style="text-align:right">162.62 秒</td>
+<td>继续问分数能否约分。全文同一正确分数出现 30 次，最后有一段 255 tokens 的文本连续重复 5 次</td>
+<td>235.91 秒触发重复检测，记未知</td>
+</tr>
+<tr>
+<td>F18 · RL 第 8 次</td>
+<td>解出两个整数参数 −7 和 7，将平方和 98 装入答案框</td>
+<td style="text-align:right">91.92 秒</td>
+<td>自行接了一道三变量不等式，给新题写出 3/2，又开始一道等差数列题</td>
+<td>300 秒超时，记零</td>
+</tr>
+</tbody>
+</table></div>
+<p>计时来自逐 token 日志，已逐一匹配对应回答的完整 token 序列。表中是所引结论写完的时间；在此之前，推导中可能已经出现过同一数值。</p>
+<p>Base 也会续写题目。<strong>F20 · Base 第 10 次</strong>先给原题写下错答 178，接着在同一份输出里写出 41 行以 <code>Problem:</code> 开头的题面。其中 39 行改问两个正整数的平方和等于 25 时，两数之和是多少，38 行连措辞都相同。该次共生成 11,255 tokens，最终超时。F17 重复的是数学复核，F20 重复的已经是新的题目。</p>
+<p><img alt="正确结论与停止之间的间隔，以及双方同时超时时生成的 token 数" src="../probe56_review/anomalies/stopping_and_budget.png"/></p>
+<h2>2. 两道题的错答不同，漏掉的却是同一个分支</h2>
+<p>F03 和 F07 都要求三位数与其前一个整数的乘积能被 180 整除。唯一改动是该三位数除以 6 的余数从 1 变成 0。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">题号</th>
+<th scope="col">RL 反复提交的错答</th>
+<th scope="col">这些回答保留的五个解</th>
+<th scope="col">遗漏的五个解</th>
+<th scope="col" style="text-align:right">正确总和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F03</td>
+<td>2705，4/16 次（第 3、5、10、14 次）</td>
+<td>181、361、541、721、901</td>
+<td>145、325、505、685、865</td>
+<td style="text-align:right">5230</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>2700，4/16 次（第 4、5、13、15 次）</td>
+<td>180、360、540、720、900</td>
+<td>216、396、576、756、936</td>
+<td style="text-align:right">5580</td>
+</tr>
+</tbody>
+</table></div>
+<p>由于 180 的质数幂因子为 4、9、5，余数条件能确定 4 和 9 落在哪个相邻整数上，仍需单独判断 5 的归属。这八份回答都把集合缩小到相邻两数之一能被 180 整除。以 F07 中的 216 为例，216 提供因子 36，215 提供因子 5，乘积一样能被 180 整除。模型跟随题面改动调整了保留的五个数，却在两道题上重复漏掉另一整支。F07 · RL 第 1 次能找全两支；F03 · RL 第 12 次也能找全，但超时。只查模型有没有照抄姐妹题的标准答案，发现不了这种错误。</p>
+<h2>3. 枚举写出了合法候选，却在筛选时亲手删掉</h2>
+<p>F16 要找两个正整数根，限制的是<strong>较小根</strong>。RL 有 6/16 次给出同一个错答 1170（第 2、4、6、9、10、12 次），每次都只保留两个根和 621、549，漏掉第三个 243。</p>
+<p>第 2 次的错误定位得到一行。模型已经列出缩放后的两个因子 56、25，还正确判定它们互质，却以“56 太大”为由丢掉这一对。交换次序，乘回 3，得到两根 75、168。较小根 75 在规定范围内，两数的最大公约数为 3，乘积为 12,600。把漏掉的根和 243 加回 1170，恰得标准答案 1413。这个机制在第 2 次原文中明确可见，其余五次可以确认漏掉同一候选。</p>
+<p>同一题的 RL 第 11 次先正确列全三组，正式得分。它随后另写一段“Double-check”，却把一组根写成 210、840，声称 210 在 15 到 100 之间。对于这份回答，前面的解法已经成立，后加的验证反而引进了错误。若把整篇简单标成“全对”或“碰巧猜中”，都会丢掉这层信息。</p>
+<p>F28 也能看出逐步检查的价值。RL 第 1、9 次都用一个符号分支覆盖整个区间，而有向面积表达式在左端点取正值；两次碰巧选中了决定最大值的分支，均得 195/16。RL 第 8 次则明确比较了两端点的面积 3 与内部候选点的面积 195/16。三份回答使用同一大类算法，最终分数也完全一样。</p>
+<h2>4. 能说出答案“不可能”，也能在下一句原样提交</h2>
+<p><strong>F11 · Base 第 6 次</strong>先得到 13/6，接着写出：“Since the probability cannot be greater than 1, we need to find the correct answer.” 它的下一句仍称正确答案是 13/6，最后一行也确实提交了这个值。</p>
+<p>熟悉组 7 道概率题各有 112 次作答。只看提取出数值的回答，Base 的 77 份中有 12 份超出闭区间 [0,1]，RL 的 56 份中有 1 份。只看同题同种子且双方都提交可提取数值的 42 对，Base 有 6 份越界，RL 为 0。即便如此，这 7 题的正式命中数仍从 Base 的 3/112 变为 RL 的 2/112。避免最明显的数值错误和真正算对条件概率，在这组数据中可以分开观察。</p>
+<p>换成不太显眼的范围约束，RL 仍会出错。<strong>T23</strong> 的成功路径从 A 出发，最快也要先到 B，再从 B 退出。还有正概率先在 A 停一回合再成功，因此成功条件下的平均步数严格大于 2。RL 的 14 份可提取数值中有 5 份小于 2、4 份恰等于 2；Base 的 15 份中有 5 份小于 2，均不等于 2。RL 第 2 次明确给出平均 <strong>0.7 步</strong>。排除这些答案只需要读懂路径的最短长度，无需求出标准答案 24/7。</p>
+<p>有时回答还会声称获得了外部佐证。F13 · Base 第 8 次称题目来自一个说答案为 15 的来源，最后把条件概率答为 15。T06 · RL 第 1 次提到查阅积分或使用 Wolfram Alpha，把积分答为 1/2，标准答案是 9/100。实际生成程序只把题干填入提示并采样，没有向模型提供答案来源，也没有调用符号计算服务。在这些个案里，写有“检查”或提及工具的段落本身不构成验证记录。</p>
+<h2>5. 一个错答重复了八次，数的是一个很接近的问题</h2>
+<p>T15 要根据收到的七位码字推断两个擦除位是否相等。题面规定，翻转发生在某个幸存位置的概率与其位置编号成正比。枚举全部 128 个七位串，再筛去不满足校验或与观测不符的串，只剩四种可能。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">两个擦除位</th>
+<th scope="col" style="text-align:right">必须翻转的位置</th>
+<th scope="col" style="text-align:right">权重</th>
+<th scope="col">两位是否相同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td>是</td>
+</tr>
+<tr>
+<td>01</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">7</td>
+<td>否</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>否</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p>只数可能情形会得到 2/4，即 1/2。按题面给出的相对权重，答案为 (1+5)/(1+7+3+5)，即 3/8。<strong>Base 有 8/16 次给出 1/2</strong>；第 14 次明确用相等权重合并所列情形。可确认八次同值，其中这一份清楚展示了等权计算。这种稳定产出有规律错答的行为，在 Base 上同样存在。</p>
+<h2>6. 十六次里面有标准答案，投票却可能把它淘汰</h2>
+<p>对同题同模型的 16 份回答，把 v4 成功提取的精确数值按频数排序。超时、未评分或未提取出数值的回答不投票，平票另列，不强行选一个。这是对已保存回答的事后计算。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">至少命中过一次的题</th>
+<th scope="col" style="text-align:right">正确数值是唯一最高票</th>
+<th scope="col" style="text-align:right">错误数值是唯一最高票</th>
+<th scope="col" style="text-align:right">最高票并列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base，11 题</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>RL，18 题</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如 F16 的 1170 得到六票，正确的 1413 只有一票。pass@16 回答的是“能否找到至少一次正确答案”；实际使用时如果不知道标准答案，仍需要解决怎样挑选输出的问题。</p>
+<p>另一个极端是 T13。RL 三份自然结束的回答都选 0，另有 7 次超时、6 次因重复停止。所谓“全票一致”实际上是 3/3 个完成者，只有 3/16 次调用交出了这个答案。第 14 次把原图中 P–A、A–Q 两条边当成每棵生成树都包含的边。取树边 AP、AR、AS、AT、BR、BQ、BU 就能反驳：A 的度数是 4，P 到 Q 的唯一路径是 P–A–R–B–Q，长度也是 4。这一问的标准概率为 3/10。</p>
+<h2>7. 两个能量化的评测效应</h2>
+<p><strong>相同的 300 秒给了两模型不同的实际输出长度。</strong> 在 52 对同题、同种子、双方均触发 300 秒超时的回答中，52 对都是 Base 生成了更多 tokens。输出长度中位数为 Base 11,880、RL 8,283.5。先逐对计算 RL/Base，再取中位数，结果为 69.56%。T25 是唯一有一个模型 16 次全部超时的题：RL 共生成 134,824 tokens，耗时约 80.04 分钟；Base 有 10 次自然结束、3 次超时、3 次因重复停止。双方正式成绩都是 0/16。这些记录揭示了本次部署的时间预算差异，无法推算改成相同 token 数以后会多答对多少题。</p>
+<p><strong>仅改变一个文本边界，5 份 RL 回答在同一评分器中由零变为命中。</strong> 在全部自然结束的回答中，Base 有 3 份、RL 有 24 份只出现一个孤立的 <code>&lt;/think&gt;</code> 标签，原 v4 全部记为提取失败。给这 27 份文本的开头补一个 <code>&lt;think&gt;</code>，在内存里重放同一版本的评分器：5 份命中、19 份提取出错误数值、3 份仍提取失败。五份命中分别是 RL 的 F16 第 8 次、F19 第 3、8、9 次、T07 第 12 次。这样做会把关闭标签前的内容划为思考区。它验证的是分数对解析边界的敏感性，原始得分和数学推导均未改动。仅 F19 这一项就会从 4/16 变为 7/16。</p>
+<p>也有边界与数学错误同时存在的例子。T24 · RL 第 14 次的最后一行明确提交 3/4，官方提取失败；单独把末行交给原评分器可以得分。但正文把转移矩阵第一行写成 1−a、1、0，并称其行和为 1，和后续平衡方程也不一致。这里只能认定末行数值正确。若直接把所有可读的末行都升级为正确推理，便会引入另一类误判。</p>
+<h2>证据与口径</h2>
+<ul>
+<li><a href="../probe56_review/anomalies/case_responses.jsonl">47 份重点回答的题面、标准答案、原始生成正文和官方终止记录</a></li>
+<li><a href="../probe56_review/anomalies/audit_stats.json">全量计数、众数表、52 对超时记录、27 份标签重放与逐 token 时间点</a></li>
+<li><a href="../probe56_review/anomalies/reproduce.py">复算脚本</a>读取下载的四个原始分片及官方评分，先校验 SHA‑256，再生成证据表。默认读取用户下载目录中的 <code>probe56</code>，也可用 <code>--run</code> 指定位置。</li>
+<li>以上均使用同一次采样。个案用来识别可复核的行为，出现比例仅限注明的题组、回答状态和本次部署。对同一个错答，只有检查过的具体原文才用于判定错误机制。</li>
+</ul>
+</article></main></body></html>

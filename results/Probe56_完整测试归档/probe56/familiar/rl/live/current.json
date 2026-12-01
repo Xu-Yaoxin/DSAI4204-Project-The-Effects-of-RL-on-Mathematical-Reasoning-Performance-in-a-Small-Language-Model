@@ -1,0 +1,21 @@
+{
+  "worker_pid": 17916,
+  "id": "F28",
+  "sample_index": 15,
+  "generated_tokens": 1250,
+  "started_at_unix": 1795793907.339263,
+  "last_token_unix": 1795793947.4692318,
+  "updated_at_unix": 1795793951.9674664,
+  "status": "saved",
+  "termination_reason": "eos",
+  "elapsed_seconds": 44.631519792601466,
+  "remaining_seconds": 255.36848020739853,
+  "tokens_per_second": 28.00711259237046,
+  "last_token_age_seconds": 0.13755946047604084,
+  "partial_text": ":\n\n$$\n= \\frac{1}{2} \\left( -\\frac{625}{24} + \\frac{1250}{24} - \\frac{144}{24} \\right)\n= \\frac{1}{2} \\left( \\frac{481}{24} \\right)\n= \\frac{481}{48}\n$$\n\nThus, the greatest possible area of triangle ABC is $ \\frac{481}{48} $.\n\n#### \\frac{481}{48}<|endoftext|>",
+  "termination_counts": {
+    "eos": 300,
+    "answer_timeout": 118,
+    "repetition_guard": 30
+  }
+}

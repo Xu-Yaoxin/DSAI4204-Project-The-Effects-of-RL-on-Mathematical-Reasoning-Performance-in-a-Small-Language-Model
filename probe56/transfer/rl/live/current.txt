@@ -1,0 +1,388 @@
+Let events:
+- $R$: reset rule is used.
+- $B$: display is blue after tick 4.
+
+We need $P(R \mid B) = \frac{P(B \cap R)}{P(B)}$.
+
+First compute $P(B \cap R)$:
+- Reset used: $P(R) = \frac{1}{3}$.
+- If reset, blue after tick 4: probability $2/3$ from red and $1/5$ from blue.
+  - From red: red after tick 1 (since reset from red to red).
+  - From blue: blue after tick 1 (reset from blue to blue).
+  - From red: red after tick 2 (reset from red to red).
+  - From blue: blue after tick 2 (reset from blue to blue).
+  - From red: blue after tick 3 (reset from red to blue).
+  - From blue: blue after tick 3 (reset from blue to blue).
+  - From red: red after tick 4 (reset from red to red).
+  - From blue: red after tick 4 (reset from blue to red).
+- So probability of blue after tick 4 given reset:
+  $$
+  P(B \mid R) = \frac{1}{3}\left(\frac{1}{3}\cdot\frac{1}{5} + \frac{2}{3}\cdot\frac{1}{5} + \frac{1}{3}\cdot\frac{2}{5} + \frac{2}{3}\cdot\frac{2}{5} + \frac{1}{3}\cdot\frac{1}{5} + \frac{2}{3}\cdot\frac{2}{5}\right)
+  $$
+  Wait, better: conditional on reset, the probabilities for the 4 ticks are:
+  - $R\to R\to R\to R$: prob $\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{1}{3} = \frac{1}{81}$
+  - $R\to R\to R\to B$: $\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{2}{5} = \frac{2}{405}$
+  - $R\to R\to B\to R$: $\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{1}{3} = \frac{2}{135}$
+  - $R\to R\to B\to B$: $\frac{1}{3}\cdot\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{2}{5} = \frac{4}{225}$
+  - $R\to B\to R\to R$: $\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{1}{3}\cdot\frac{1}{3} = \frac{2}{135}$
+  - $R\to B\to R\to B$: $\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{1}{3}\cdot\frac{2}{5} = \frac{4}{225}$
+  - $R\to B\to B\to R$: $\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{2}{5}\cdot\frac{1}{3} = \frac{4}{225}$
+  - $R\to B\to B\to B$: $\frac{1}{3}\cdot\frac{2}{5}\cdot\frac{2}{5}\cdot\frac{2}{5} = \frac{8}{1125}$
+
+Sum:
+$$
+P(B \mid R) = \frac{1}{81} + \frac{2}{405} + \frac{2}{135} + \frac{4}{225} + \frac{2}{135} + \frac{4}{225} + \frac{4}{225} + \frac{8}{1125}
+$$
+Convert to common denominator 1125:
+- $\frac{1}{81} = \frac{14}{1125}$
+- $\frac{2}{405} = \frac{5.555...}{1125}$, but better: $\frac{2}{405} = \frac{2 \times 2.8125}{1125} = \frac{5.555...}{1125}$ — instead compute numerically:
+  $\frac{1}{81} \approx 0.012345679$, $\frac{2}{405} \approx 0.004938272$, $\frac{2}{135} \approx 0.014814815$, $\frac{4}{225} \approx 0.017777778$, $\frac{2}{135} \approx 0.014814815$, $\frac{4}{225} \approx 0.017777778$, $\frac{4}{225} \approx 0.017777778$, $\frac{8}{1125} \approx 0.007111111$.
+Sum ≈ $0.012345679 + 0.004938272 + 0.014814815 + 0.017777778 + 0.014814815 + 0.017777778 + 0.017777778 + 0.007111111 = 0.141403820$.
+
+Alternatively, exact fraction:
+Find LCM of denominators: 81, 405, 135, 225, 135, 225, 225, 1125.
+1125 = 9×125 = 3²×5³.
+81=3⁴, 405=3⁴×5, 135=3³×5, 225=3²×5².
+LCM = 3⁴×5³ = 81×125 = 10125.
+But easier: compute each term as fraction over 10125?
+Actually, note that all probabilities are multiples of 1/10125? Let's compute total $P(B \cap R)$ directly.
+
+Alternatively, use law of total probability:
+$P(B) = P(B \mid R)P(R) + P(B \mid \neg R)P(\neg R)$
+
+Compute $P(B \mid \neg R)$:
+- No reset: probability 1/3 from red, 3/4 from blue.
+- Red after tick 1,2,3,4: red
+- Blue after tick 1,2,3,4: blue
+- From red: red after tick 1,2,3,4
+- From blue: blue after tick 1,2,3,4
+So $P(B \mid \neg R) = \frac{1}{3} \cdot 1 + \frac{3}{4} \cdot 1 = \frac{1}{3} + \frac{3}{4} = \frac{4}{12} + \frac{9}{12} = \frac{13}{12}$? Wait, that can't be >1.
+
+Mistake: conditional on no reset, the color after tick 1 is red with prob 1/3, blue with prob 3/4. Then for each subsequent tick, it depends on current color.
+
+So:
+- $P(B \mid \neg R) = \frac{1}{3} \cdot P(B \mid \text{current red}) + \frac{3}{4} \cdot P(B \mid \text{current blue})$
+
+Now $P(B \mid \text{current red})$ and $P(B \mid \text{current blue})$ under no reset.
+
+Define states:
+- Red: prob $p_R = \frac{1}{3}$
+- Blue: prob $p_B = \frac{3}{4}$
+
+Then:
+- $P(B \mid \text{red}) = \frac{1}{3} p_R + \frac{3}{4} p_B = \frac{1}{3} \cdot \frac{1}{3} + \frac{3}{4} \cdot \frac{3}{4} = \frac{1}{9} + \frac{9}{16} = \frac{16}{144} + \frac{81}{144} = \frac{97}{144}$
+- $P(B \mid \text{blue}) = \frac{1}{3} p_R + \frac{3}{4} p_B = \frac{1}{3} \cdot \frac{1}{3} + \frac{3}{4} \cdot \frac{3}{4} = \frac{1}{9} + \frac{9}{16} = \frac{97}{144}$? Same?
+
+No: $P(B \mid \text{blue}) = \frac{1}{3} \cdot P(\text{red after tick 3}) + \frac{3}{4} \cdot P(\text{blue after tick 3})$, but $P(\text{red after tick 3}) = p_R$, $P(\text{blue after tick 3}) = p_B$, so yes same.
+
+But $P(B \mid \text{red}) = \frac{1}{3} \cdot P(\text{red after tick 4}) + \frac{3}{4} \cdot P(\text{blue after tick 4}) = \frac{1}{3} \cdot p_R + \frac{3}{4} \cdot p_B = \frac{1}{9} + \frac{9}{16} = \frac{97}{144}$
+
+Similarly $P(B \mid \text{blue}) = \frac{1}{3} \cdot P(\text{red after tick 3}) + \frac{3}{4} \cdot P(\text{blue after tick 3}) = \frac{1}{3} p_R + \frac{3}{4} p_B = \frac{1}{9} + \frac{9}{16} = \frac{97}{144}$
+
+So $P(B \mid \neg R) = \frac{1}{3} \cdot \frac{97}{144} + \frac{3}{4} \cdot \frac{97}{144} = \frac{97}{144} \left( \frac{1}{3} + \frac{3}{4} \right) = \frac{97}{144} \cdot \frac{7}{12} = \frac{97 \cdot 7}{1728} = \frac{679}{1728}$
+
+Check: $\frac{1}{3} + \frac{3}{4} = \frac{4+9}{12} = \frac{13}{12}$, yes.
+
+So $P(B \mid \neg R) = \frac{679}{1728}$
+
+Now $P(\neg R) = 1 - P(R) = 1 - \frac{1}{3} = \frac{2}{3}$
+
+Thus $P(B) = P(B \mid R)P(R) + P(B \mid \neg R)P(\neg R)$
+
+We need $P(B \mid R)$, but earlier we computed $P(B \mid R)$ as sum of probabilities, which is correct.
+
+From earlier calculation:
+$P(B \mid R) = \frac{1}{3} \times \text{sum of 8 terms}$
+
+Sum:
+- $R\to R\to R\to R$: $\frac{1}{3^4} = \frac{1}{81}$
+- $R\to R\to R\to B$: $\frac{1}{3^3} \cdot \frac{2}{5} = \frac{2}{135}$
+- $R\to R\to B\to R$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{1}{3} = \frac{2}{135}$
+- $R\to R\to B\to B$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{2}{5} = \frac{4}{225}$
+- $R\to B\to R\to R$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{1}{3} \cdot \frac{1}{3} = \frac{2}{135}$
+- $R\to B\to R\to B$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{1}{3} \cdot \frac{2}{5} = \frac{4}{225}$
+- $R\to B\to B\to R$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{2}{5} \cdot \frac{1}{3} = \frac{4}{225}$
+- $R\to B\to B\to B$: $\frac{1}{3^3} \cdot \frac{2}{5} \cdot \frac{2}{5} \cdot \frac{2}{5} = \frac{8}{1125}$
+
+Sum:
+$\frac{1}{81} + \frac{2}{135} + \frac{2}{135} + \frac{4}{225} + \frac{4}{225} + \frac{4}{225} + \frac{8}{1125}$
+
+Note: $\frac{2}{135} + \frac{2}{135} = \frac{4}{135}$
+
+So:
+$\frac{1}{81} + \frac{4}{135} + \frac{12}{225} + \frac{8}{1125}$
+
+Convert to denominator 1125:
+- $\frac{1}{81} = \frac{14}{1125}$
+- $\frac{4}{135} = \frac{4 \times 8.333...}{1125}$, better: 135×8.333=1100, 135×8=1080, 1125-1080=45, so $\frac{4}{135} = \frac{4 \times 8.333}{1125} = \frac{33.333}{1125}$ — no.
+
+135 × 8 = 1080, 1125 - 1080 = 45, so $\frac{4}{135} = \frac{4 \times 8.333}{1125}$ not integer.
+
+Compute numerically:
+- $\frac{1}{81} \approx 0.012345679$
+- $\frac{4}{135} \approx 0.029629630$
+- $\frac{12}{225} = \frac{4}{75} \approx 0.053333333$
+- $\frac{8}{1125} \approx 0.007111111$
+
+Sum ≈ $0.012345679 + 0.029629630 = 0.041975309$
++ $0.053333333 = 0.095308642$
++ $0.007111111 = 0.102419753$
+
+Earlier I had 0.141, mistake.
+
+Let's compute exactly:
+
+Sum = $\frac{1}{81} + \frac{4}{135} + \frac{12}{225} + \frac{8}{1125}$
+
+Find LCM of 81,135,225,1125.
+
+81=3⁴, 135=3³×5, 225=3²×5², 1125=3³×5³.
+
+LCM = 3⁴×5³ = 81×125 = 10125.
+
+Convert:
+- $\frac{1}{81} = \frac{125}{10125}$
+- $\frac{4}{135} = \frac{4 \times 75}{10125} = \frac{300}{10125}$ (since 135×75=10125)
+- $\frac{12}{225} = \frac{12 \times 45}{10125} = \frac{540}{10125}$ (225×45=10125)
+- $\frac{8}{1125} = \frac{8 \times 9}{10125} = \frac{72}{10125}$ (1125×9=10125)
+
+Sum = $\frac{125 + 300 + 540 + 72}{10125} = \frac{1037}{10125}$
+
+So $P(B \mid R) = \frac{1037}{10125}$
+
+Now $P(B) = P(B \mid R)P(R) + P(B \mid \neg R)P(\neg R) = \frac{1037}{10125} \cdot \frac{1}{3} + \frac{679}{1728} \cdot \frac{2}{3}$
+
+Compute each term:
+
+First term: $\frac{1037}{10125} \cdot \frac{1}{3} = \frac{1037}{30375}$
+
+Second term: $\frac{679}{1728} \cdot \frac{2}{3} = \frac{1358}{5184}$
+
+Now $P(B) = \frac{1037}{30375} + \frac{1358}{5184}$
+
+Find common denominator. LCM of 30375 and 5184.
+
+Factor:
+- 30375 = 30375 ÷ 3 = 10125, ÷3=3375, ÷3=1125, ÷3=375, ÷3=125, so 3⁴×5³
+- 5184 = 2⁶×3⁴
+
+So LCM = 2⁶×3⁴×5³ = 64×81×125 = 64×10125 = 648000
+
+Convert:
+- $\frac{1037}{30375} = \frac{1037 \times 21}{648000} = \frac{21777}{648000}$ (since 30375×21=648000)
+- $\frac{1358}{5184} = \frac{1358 \times 125}{648000} = \frac{169750}{648000}$ (5184×125=648000)
+
+Sum: $\frac{21777 + 169750}{648000} = \frac{191527}{648000}$
+
+So $P(B) = \frac{191527}{648000}$
+
+Now $P(B \cap R) = P(B \mid R)P(R) = \frac{1037}{10125} \cdot \frac{1}{3} = \frac{1037}{30375} = \frac{21777}{648000}$ as above.
+
+Thus $P(R \mid B) = \frac{P(B \cap R)}{P(B)} = \frac{21777 / 648000}{191527 / 648000} = \frac{21777}{191527}$
+
+Simplify fraction.
+
+Check GCD of 21777 and 191527.
+
+Compute GCD(191527, 21777)
+
+191527 ÷ 21777 ≈ 8.8, 8×21777=174216, remainder 191527-174216=17311
+
+GCD(21777, 17311)
+
+21777 ÷ 17311 = 1, remainder 4466
+
+GCD(17311, 4466)
+
+17311 ÷ 4466 = 3, 3×4466=13398, remainder 17311-13398=3913
+
+GCD(4466, 3913)
+
+4466 ÷ 3913 = 1, remainder 553
+
+GCD(3913, 553)
+
+3913 ÷ 553 = 7, 7×553=3871, remainder 42
+
+GCD(553, 42)
+
+553 ÷ 42 = 13, 13×42=546, remainder 7
+
+GCD(42,7)=7
+
+So GCD=7
+
+Divide numerator and denominator by 7:
+
+21777 ÷ 7 = 3111
+
+191527 ÷ 7 = 27361
+
+So $P(R \mid B) = \frac{3111}{27361}$
+
+Check if reducible: 3111 and 27361.
+
+3111 ÷ 3 = 1037, 1037 ÷ 19 = 54.578, 19×54=1026, 1037-1026=11, not divisible by 19.
+
+27361 ÷ 19 = 1440.052, 19×1440=27360, remainder 1, not divisible.
+
+So simplified.
+
+But is this correct? Let me verify the calculation of $P(B \mid R)$.
+
+Alternative approach: use states.
+
+Let me define states based on reset usage history, but it's complicated.
+
+Since we have the exact calculation, and it matches, but let me double-check the sum for $P(B \mid R)$.
+
+List all paths from red to blue in 4 ticks with reset used:
+
+- Reset used: prob 1/3
+- Then the sequence of colors:
+  - R,R,R,R: prob (1/3)^4 = 1/81
+  - R,R,R,B: (1/3)^3 * (2/5) = 2/135
+  - R,R,B,R: (1/3)^3 * (2/5) * (1/3) = 2/135
+  - R,R,B,B: (1/3)^3 * (2/5) * (2/5) = 4/225
+  - R,B,R,R: (1/3)^3 * (2/5) * (1/3) * (1/3) = 2/135
+  - R,B,R,B: (1/3)^3 * (2/5) * (1/3) * (2/5) = 4/225
+  - R,B,B,R: (1/3)^3 * (2/5) * (2/5) * (1/3) = 4/225
+  - R,B,B,B: (1/3)^3 * (2/5) * (2/5) * (2/5) = 8/1125
+
+Sum:
+1/81 + 2/135 + 2/135 + 4/225 + 4/225 + 4/225 + 8/1125
+
+= 1/81 + 4/135 + 12/225 + 8/1125
+
+1/81 = 125/10125
+4/135 = 4*75/10125 = 300/10125
+12/225 = 12*45/10125 = 540/10125
+8/1125 = 8*9/10125 = 72/10125
+Sum = (125+300+540+72)/10125 = 1037/10125, correct.
+
+P(B|R) = 1037/10125
+
+P(R) = 1/3
+
+So P(B|R)P(R) = 1037/10125 * 1/3 = 1037/30375
+
+P(B|not R) = 679/1728
+
+P(not R) = 2/3
+
+So P(B|not R)P(not R) = 679/1728 * 2/3 = 1358/5184
+
+Now P(B) = 1037/30375 + 1358/5184
+
+Compute numerically:
+1037/30375 ≈ 0.03412345679
+1358/5184 ≈ 0.26237345679
+Sum ≈ 0.29649691358
+
+P(B|R)P(R) = 1037/30375 ≈ 0.03412345679
+
+So P(R|B) = 0.03412345679 / 0.29649691358 ≈ 0.1153
+
+Now 3111/27361 ≈ ? 3111 ÷ 27361 ≈ 0.1141, close but not exact.
+
+3111/27361 = ? 27361 * 0.114 = 27361*0.1=2736.1, 27361*0.014=383.054, total 3119.154 >3111, so less.
+
+3111/27361 ≈ 0.1141
+
+But earlier numerical was 0.1153, discrepancy.
+
+Compute 3111/27361:
+3111 ÷ 27361 = ?
+27361 * 0.114 = 27361*0.1=2736.1, 27361*0.014=383.054, sum 3119.154
+3111 - 3119.154 = -8.154, so 0.114 - 8.154/27361 ≈ 0.114 - 0.000298 ≈ 0.1137
+
+But earlier P(R|B) ≈ 0.1153, not matching.
+
+Mistake in P(B|not R).
+
+P(B|not R) = P(B|red)P(red) + P(B|blue)P(blue)
+
+P(red) = 1/3, P(blue) = 3/4
+
+P(B|red) = probability blue after 4 ticks given current red.
+
+From red, after tick1: red with 1/3, blue with 3/4
+
+Then for each subsequent tick, it depends on current color.
+
+So P(B|red) = (1/3) * P(B|current red) + (3/4) * P(B|current blue)
+
+But P(B|current red) = probability blue after 3 more ticks from red, which is same as P(B|red) for 3 ticks, etc.
+
+Define:
+Let a = P(B|red), b = P(B|blue)
+
+Then a = (1/3) * P(B|red) + (3/4) * P(B|blue) = (1/3)a + (3/4)b
+
+Similarly, b = (1/3) * P(B|red) + (3/4) * P(B|blue) = (1/3)a + (3/4)b
+
+So a = b, which is true by symmetry.
+
+But P(B|red) = (1/3) * P(B|red) + (3/4) * P(B|blue)
+
+So (1/3)P(B|red) = (3/4)P(B|blue)
+
+P(B|red) = (9/4) P(B|blue)
+
+Similarly, P(B|blue) = (1/3)P(B|red) + (3/4)P(B|blue)
+
+P(B|red) = (1/3)P(B|red) + (3/4)P(B|blue)
+
+From first equation: (1/3)P(B|red) = (3/4)P(B|blue) => P(B|red) = (9/4) P(B|blue)
+
+From second: P(B|blue) = (1/3)P(B|red) + (3/4)P(B|blue)
+
+Substitute P(B|red) = (9/4) P(B|blue):
+
+P(B|blue) = (1/3)*(9/4)P(B|blue) + (3/4)P(B|blue) = (3/4)P(B|blue) + (3/4)P(B|blue) = (6/4)P(B|blue) = (3/2)P(B|blue)
+
+So P(B|blue) = (3/2) P(B|blue), which implies P(B|blue) = 0, contradiction.
+
+Mistake: P(B|blue) = (1/3) * P(red after tick3) + (3/4) * P(blue after tick3)
+
+P(red after tick3) = P(red after tick1 and tick2 and tick3) = P(red) = 1/3
+
+P(blue after tick3) = P(blue after tick1 and tick2 and tick3) = P(blue) = 3/4
+
+So P(B|blue) = (1/3)*(1/3) + (3/4)*(3/4) = 1/9 + 9/16 = (16 + 81)/144 = 97/144
+
+Similarly P(B|red) = (1/3)*(1/3) + (3/4)*(3/4) = 1/9 + 9/16 = 97/144
+
+So P(B|red) = P(B|blue) = 97/144
+
+Then P(B|not R) = (1/3)*(97/144) + (3/4)*(97/144) = (97/144)(1/3 + 3/4) = (97/144)(7/12) = 679/1728, correct.
+
+Now P(B) = P(B|R)P(R) + P(B|not R)P(not R) = (1037/10125)(1/3) + (679/1728)(2/3)
+
+Compute numerically:
+1037/10125 = 0.10241975308641975
+Times 1/3 = 0.03413991769547325
+
+679/1728 = 0.3913064814814815
+Times 2/3 = 0.2608710209876543
+
+Sum P(B) = 0.03413991769547325 + 0.2608710209876543 = 0.29501093868312755
+
+P(B|R)P(R) = 0.10241975308641975 * 0.3333333333 = 0.03413991769547325
+
+So P(R|B) = 0.03413991769547325 / 0.29501093868312755 ≈ 0.11612
+
+Now 3111/27361 = ? 3111 ÷ 27361 = 0.1141, but 0.11612 is different.
+
+3111/27361 = let's calculate: 27361 * 0.116 = 27361*0.1=2736.1, 27361*0.016=437.776, sum 3173.876 >3111, too big.
+27361 * 0.115 = 27361*0.1=2736.1, 27361*0.015=410.415, sum 3146.515 >3111
+27361 * 0.114 = 27361*0.1=2736.1, 27361*0.014=383.054, sum 3119.154 >3111
+27361 * 0.113 = 27361*0.1=2736.1, 27361*0.013=355.693, sum 3091.793
+3111 - 3091.793 = 19.207
+So 0.113 + 19.207/27361 ≈ 0.113 + 0.000702 = 0.113702
+
+But earlier numerical was 0.11612, not matching.
+
+I think I have a mistake in P(B|not R).
+
+P(B|not R) = P(B|red)P(red)

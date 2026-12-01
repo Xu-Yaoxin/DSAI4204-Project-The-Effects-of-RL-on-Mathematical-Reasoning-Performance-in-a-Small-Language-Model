@@ -1,0 +1,21 @@
+{
+  "worker_pid": 116840,
+  "id": "T28",
+  "sample_index": 15,
+  "generated_tokens": 8467,
+  "started_at_unix": 1795904832.4054687,
+  "last_token_unix": 1795905128.395394,
+  "updated_at_unix": 1795905132.9235942,
+  "status": "saved",
+  "termination_reason": "answer_timeout",
+  "elapsed_seconds": 300.52164079621434,
+  "remaining_seconds": 0,
+  "tokens_per_second": 28.174343709714826,
+  "last_token_age_seconds": 0.5017183534801006,
+  "partial_text": "113 = 27361*0.1=2736.1, 27361*0.013=355.693, sum 3091.793\n3111 - 3091.793 = 19.207\nSo 0.113 + 19.207/27361 ≈ 0.113 + 0.000702 = 0.113702\n\nBut earlier numerical was 0.11612, not matching.\n\nI think I have a mistake in P(B|not R).\n\nP(B|not R) = P(B|red)P(red)",
+  "termination_counts": {
+    "eos": 199,
+    "answer_timeout": 199,
+    "repetition_guard": 50
+  }
+}
