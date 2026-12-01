@@ -1,6 +1,6 @@
-# How reinforcement learning changes a small language model’s mathematical reasoning
+# DSAI4207 · How reinforcement learning changes a small language model’s mathematical reasoning
 
-DSAI 4207 course project · **English** · [中文说明](#中文说明) · [Download the complete Probe56 dataset](https://github.com/Xu-Yaoxin/DSAI4204-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1)
+**English** · [中文说明](#中文说明) · [Download the complete Probe56 dataset](https://github.com/Xu-Yaoxin/DSAI4207-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1)
 
 We compared Qwen3.5-2B-Base with the same model after reinforcement learning with verifiable rewards (RLVR). On 200 held-out MATH problems, training raised single-attempt accuracy from **43.53% to 61.50%**. We then tested the same checkpoint on **56 new problems** to ask where that improvement came from. The follow-up examines the solutions themselves, including correct numbers reached by faulty reasoning and valid solutions lost to timeouts or answer extraction.
 
@@ -44,7 +44,7 @@ We evaluated the same **1,792 responses** in two ways. The **v4 score** counts a
 | 200-problem experiment | [Training code](code/math_l4_v1/) · [Selected adapter](models/rl_checkpoint384/) · [Raw responses](results/raw/) · [Final v4 scores](results/final/) · [Pass@k figure](figures/figure2_pass_at_k_endpoint_fit_log2.png) |
 | Probe56 implementation | [Runner](probe56.sh) · [Generation, scoring and tests](code/math_probe56/) · [Familiar bank](code/math_probe56/data/familiar.jsonl) · [Transfer bank](code/math_probe56/data/transfer.jsonl) |
 | Probe56 responses and scores | [Familiar Base](probe56/familiar/base/samples.jsonl) · [Familiar RL](probe56/familiar/rl/samples.jsonl) · [Transfer Base](probe56/transfer/base/samples.jsonl) · [Transfer RL](probe56/transfer/rl/samples.jsonl) · [v4 scores](probe56/analysis/scores.jsonl) · [Run logs](probe56/logs/) |
-| Probe56 review and downloads | [Derivation audit](results/probe56_review/proof_audit/) · [Route labels](results/probe56_review/familiar_labels.csv) · [Offline archive and server deployment bundle](https://github.com/Xu-Yaoxin/DSAI4204-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1) |
+| Probe56 review and downloads | [Derivation audit](results/probe56_review/proof_audit/) · [Route labels](results/probe56_review/familiar_labels.csv) · [Offline archive and server deployment bundle](https://github.com/Xu-Yaoxin/DSAI4207-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1) |
 | Reports and presentations | [Two-experiment report (Chinese)](两轮数学推理实验总报告.md) · [Reference paper](docs/papers/) · [Project proposal](docs/DSAI4207_LLM_Proposal_Overleaf%284%29.pdf) · [Slides](https://www.canva.com/design/DAHbzTUbxt8/view) · [English script](presentation/output/Canva_17_Slides_Script_EN.docx) · [Chinese script](presentation/output/Canva_17_Slides_Script_ZH.docx) |
 
 For the offline reader, download `probe56-offline.zip` from the release, extract it, and open `打开归档.html`. Each problem links its prompt, reference solution and 32 complete model responses to their scores and audit notes. The four raw response directories also contain the per-token traces under `live/`.
@@ -61,7 +61,7 @@ For new GPU runs, use Linux x86_64, Python 3.11 and an NVIDIA GPU. Run `bash set
 
 ## 中文说明
 
-本项目比较 Qwen3.5-2B-Base 与同一模型经过可验证奖励强化学习（RLVR）后的数学表现。第一轮用 **200 道 MATH 留出题**衡量模型是否更容易答对。第二轮固定模型，用 **56 道新题**追查解法是否更集中，以及训练中没有直接练过的题型上能否写出完整解答。
+本项目是 DSAI4207 的课程研究，比较 Qwen3.5-2B-Base 与同一模型经过可验证奖励强化学习（RLVR）后的数学表现。第一轮用 **200 道 MATH 留出题**衡量模型是否更容易答对。第二轮固定模型，用 **56 道新题**追查解法是否更集中，以及训练中没有直接练过的题型上能否写出完整解答。
 
 ### 第一轮 · 训练与 200 题评测
 
@@ -103,7 +103,7 @@ For new GPU runs, use Linux x86_64, Python 3.11 and an NVIDIA GPU. Run `bash set
 | 200 题实验 | [训练代码](code/math_l4_v1/) · [选定模型](models/rl_checkpoint384/) · [原始回答](results/raw/) · [v4 评分](results/final/) · [Pass@k 结果图](figures/figure2_pass_at_k_endpoint_fit_log2.png) |
 | 56 题实验 | [推理入口](probe56.sh) · [源码与测试](code/math_probe56/) · [熟悉题库](code/math_probe56/data/familiar.jsonl) · [迁移题库](code/math_probe56/data/transfer.jsonl) |
 | 原始回答与评分 | [熟悉题 Base](probe56/familiar/base/samples.jsonl) · [熟悉题 RL](probe56/familiar/rl/samples.jsonl) · [迁移题 Base](probe56/transfer/base/samples.jsonl) · [迁移题 RL](probe56/transfer/rl/samples.jsonl) · [逐答 v4 评分](probe56/analysis/scores.jsonl) · [运行日志](probe56/logs/) |
-| 复核与归档 | [推导核查](results/probe56_review/proof_audit/) · [路线标注](results/probe56_review/familiar_labels.csv) · [完整离线阅读包与服务器部署包](https://github.com/Xu-Yaoxin/DSAI4204-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1) |
+| 复核与归档 | [推导核查](results/probe56_review/proof_audit/) · [路线标注](results/probe56_review/familiar_labels.csv) · [完整离线阅读包与服务器部署包](https://github.com/Xu-Yaoxin/DSAI4207-Project-The-Effects-of-RL-on-Mathematical-Reasoning-Performance-in-a-Small-Language-Model/releases/tag/probe56-v1) |
 | 报告与展示 | [两轮实验总报告](两轮数学推理实验总报告.md) · [参考论文](docs/papers/) · [项目计划书](docs/DSAI4207_LLM_Proposal_Overleaf%284%29.pdf) · [演示稿](https://www.canva.com/design/DAHbzTUbxt8/view) · [英文讲稿](presentation/output/Canva_17_Slides_Script_EN.docx) · [中文讲稿](presentation/output/Canva_17_Slides_Script_ZH.docx) |
 
 下载并解压 Release 中的 `probe56-offline.zip`，用浏览器打开 `打开归档.html`。每道题可查看题干、参考解、32 份完整回答及各自的评分和核查依据。四组原始回答目录的 `live/` 中还保留了逐 token 轨迹。
